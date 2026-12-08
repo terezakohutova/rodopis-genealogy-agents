@@ -1,3 +1,5 @@
+<img src=".github/brand/header.png" alt="Acc. No. 007 · Rodopis: Genealogy agents for Claude Code: one person at a time, every fact checked and cited. Deceased ancestors only." width="100%">
+
 # Rodopis: a genealogy agency for Claude Code
 
 Fourteen Claude Code subagents that research a family tree the way a careful genealogist does: one person at a time, every fact checked against the original record, every fact cited. A lead agent runs the tree and hands narrow gaps to specialists for registers, places, press, military records, persecution, photos, objects, DNA and the people around an ancestor.
@@ -111,3 +113,7 @@ Conventions for agents and docs: [rodopis/CONVENTIONS.md](rodopis/CONVENTIONS.md
 ## License
 
 [MIT](LICENSE)
+
+---
+
+<sub>Acc. No. 007 in <a href="https://github.com/terezakohutova">Tereza Kohutová's collection</a> of tested tools for marketing work with Claude Code.</sub>
