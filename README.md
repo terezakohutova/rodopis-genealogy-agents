@@ -1,4 +1,4 @@
-<img src=".github/brand/header.png" alt="Acc. No. 007 · Rodopis: Genealogy agents for Claude Code: one person at a time, every fact checked and cited. Deceased ancestors only." width="100%">
+<img src=".github/brand/header.png" alt="Rodopis: Genealogy agents for Claude Code: one person at a time, every fact checked and cited. Deceased ancestors only." width="100%">
 
 # Rodopis: a genealogy agency for Claude Code
 
@@ -116,4 +116,4 @@ Conventions for agents and docs: [rodopis/CONVENTIONS.md](rodopis/CONVENTIONS.md
 
 ---
 
-<sub>Acc. No. 007 in <a href="https://github.com/terezakohutova">Tereza Kohutová's collection</a> of tested tools for marketing work with Claude Code.</sub>
+<sub>Part of <a href="https://github.com/terezakohutova">Tereza Kohutová's collection</a> of tested tools for marketing work with Claude Code.</sub>
