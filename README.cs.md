@@ -1,6 +1,6 @@
 # Rodopis: genealogická agentura pro Claude Code
 
-Čtrnáct subagentů pro Claude Code, kteří bádají v rodokmenu jako pečlivý genealog: jednu osobu po druhé, každý údaj ověřený v originálním záznamu a s citací. Vedoucí agent drží strom a úzké mezery rozdává specialistům na matriky, bydliště, tisk, vojnu, perzekuci, fotky, předměty, DNA a lidi kolem předka.
+Patnáct subagentů pro Claude Code, kteří bádají v rodokmenu jako pečlivý genealog: jednu osobu po druhé, každý údaj ověřený v originálním záznamu a s citací. Vedoucí agent drží strom a úzké mezery rozdává specialistům na matriky, bydliště, tisk, vojnu, perzekuci, fotky, předměty, DNA a lidi kolem předka. Webový člen udělá z hotového předka ilustrovanou stránku jeho životního příběhu, přes bránu kvality.
 
 Know-how je stavěné na předky z Čech, Moravy, Slovenska, Uher a Rakouska (jejich matriky, archivy, digitalizovaný tisk a jazyky), použít jde na jakýkoli strom. Agenti a dokumentace jsou anglicky, podrobnosti v [README.md](README.md).
 
@@ -15,7 +15,7 @@ Know-how je stavěné na předky z Čech, Moravy, Slovenska, Uher a Rakouska (je
 
 ## Tým
 
-Vedoucí **August Sedláček** (`genealogy-agent`) jako jediný zapisuje do stromu a pouští ostatní. **Josef Emler** (`rod-auditor`) kontroluje osobu proti dvanáctibodovému seznamu „hotovo“. **František Palacký** (`rod-archivy`) chystá dopisy a evidenci žádostí do archivů. **Karel Klíč** (`rod-portrety`) dělá portrétní odznak. Specialisté podle tématu: **Antonín Rybička** (matriky a čtení skenů), **Karel Kořistka** (bydliště a domy), **Václav Matěj Kramerius** (tisk), **Jan Jeník z Bratřic** (vojna), **Gottlieb Bondy** (perzekuce a holokaust), **Jan Langhans** (fotky: kdo a kdy), **Friedrich Simony** (fotky: kde), **Vojtěch Náprstek** (předměty), **Gregor Mendel** (DNA) a **Čeněk Zíbrt** (lidé kolem předka).
+Vedoucí **August Sedláček** (`genealogy-agent`) jako jediný zapisuje do stromu a pouští ostatní. **Josef Emler** (`rod-auditor`) kontroluje osobu proti dvanáctibodovému seznamu „hotovo“. **František Palacký** (`rod-archivy`) chystá dopisy a evidenci žádostí do archivů. **Karel Klíč** (`rod-portrety`) dělá portrétní odznak. Specialisté podle tématu: **Antonín Rybička** (matriky a čtení skenů), **Karel Kořistka** (bydliště a domy), **Václav Matěj Kramerius** (tisk), **Jan Jeník z Bratřic** (vojna), **Gottlieb Bondy** (perzekuce a holokaust), **Jan Langhans** (fotky: kdo a kdy), **Friedrich Simony** (fotky: kde), **Vojtěch Náprstek** (předměty), **Gregor Mendel** (DNA) a **Čeněk Zíbrt** (lidé kolem předka). **Alfons Mucha** (`rod-web`) staví web předků a každou stránku pouští bránou kvality.
 
 Persony jsou čeští historici, archiváři a vědci. Projevují se jen v chatu, soubory a záznamy ve stromu zůstávají neutrální.
 
@@ -27,6 +27,24 @@ V [rodopis.config.md](rodopis.config.md) nastavíte `backend`:
 - `gedcom`: vedoucí čte váš GEDCOM a připraví údaje s citacemi k přepsání do Gramps, FamilySearch nebo jiného programu. Váš soubor nikdy nepřepisuje.
 - `myheritage`: zápis rovnou do vašeho stromu na MyHeritage přes Claude in Chrome. Přihlášení zůstává na vás.
 
+## Web předků
+
+Když je osoba hotová, `rod-web` z jejího výzkumu postaví jednu ilustrovanou stránku: úvodní scénu se skutečným podpisem, mapu stěhování, domy dřív a dnes, kapitoly se scénou, výřezy dokladů u každého tvrzení a lidi kolem s kolečky. Fakta jen z podkladů osoby, o žijících nic víc než jméno a vztah dítěte.
+
+- [web/README.md](web/README.md): rytmus stránky, 13 modulů, pravidla designu a obsahu, licence pro veřejný web.
+- [web/builder/](web/builder/): statický builder jen ze standardní knihovny Pythonu, JSON na osobu dovnitř, HTML ven (s vymyšleným příkladem).
+- [web/quality-gate.md](web/quality-gate.md): 11 bodů povinného minima vedle vámi zvolené vzorové stránky; bránu pouští čerstvý běh, který stránku nestavěl, mechanickou část hlídá `gate.py`.
+- [web/deploy.md](web/deploy.md): chirurgický deploy z kopie živého webu, zámek buildu a kontrola, že web bez hesla vrací 401.
+
+## Kolečka a obrázky
+
+- [rodopis/portraits.md](rodopis/portraits.md): portrétní kolečko, které uzavírá hotového předka (barevná rekonstrukce ze skutečné fotky, silueta jen bez ní, jednotný rámeček, prompty), dokončení a kontrola skriptem [rodopis/tools/badge.py](rodopis/tools/badge.py).
+- [rodopis/images.md](rodopis/images.md): ilustrace pro web nebo knihu ve dvou vrstvách (malované pozadí v jednom stylu a vepředu skutečný výstřižek nebo rekonstrukce v doložené roli), popisky co je skutečné a co generované, licence, nikdy obrázky žijících.
+
+## Dlouhý provoz
+
+Skutečný strom běží v několika souběžných session Claude Code (zápis do stromu, web, kolečka), každá jediným zapisovatelem svého zdroje a každá na konci napíše prompt pro nástupce: [rodopis/tab-loop.md](rodopis/tab-loop.md).
+
 ## Instalace
 
 ```
@@ -36,7 +54,7 @@ claude
 > pokračuj v mém rodokmenu, začni osobou ...
 ```
 
-Do existujícího projektu stačí zkopírovat `.claude/agents/`, složku `rodopis/` a `rodopis.config.md`. Vlastní bádání patří do `genealogy/`, které `.gitignore` drží mimo git. Jsou to osobní údaje o skutečných rodinách.
+Do existujícího projektu stačí zkopírovat `.claude/agents/`, složku `rodopis/` a `rodopis.config.md`, pro web předků i `web/`. Vlastní bádání patří do `genealogy/`, které `.gitignore` drží mimo git. Jsou to osobní údaje o skutečných rodinách.
 
 ## Ukázka
 

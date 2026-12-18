@@ -16,7 +16,8 @@ All paths are relative to the folder where Claude Code runs (the project root).
 | `genealogy/people/<person-slug>/research/NN-topic.md` | member outputs, saved as returned | genealogy-agent |
 | `genealogy/people/<person-slug>/crops/` | full-entry crops of records and photos | rod-matriky, rod-fotky, rod-fotodetektiv |
 | `genealogy/people/<person-slug>/attachments/` | scans, photos, archive replies | the researcher, genealogy-agent |
-| `genealogy/people/<person-slug>/portrait/` | portrait package | rod-portrety |
+| `genealogy/people/<person-slug>/portrait/` | portrait package (`rodopis/portraits.md`) | rod-portrety |
+| `genealogy/people/<person-slug>/images.md` | list of the person's images: file, where it goes, caption, what is real and what generated (template in `rodopis/images.md`) | rod-portrety, rod-web |
 | `genealogy/archives/institutions.md`, `requests.md`, `forms-to-fill.md`, `letters/` | archive register, request log, form data to copy, letter drafts | rod-archivy |
 | `genealogy/pending-tree-edits.md` | verified facts with citations, ready to type into any genealogy program (gedcom and files backends) | genealogy-agent |
 | `genealogy/match-queue.md` | MyHeritage Smart/Record Match queue (myheritage backend only) | genealogy-agent |

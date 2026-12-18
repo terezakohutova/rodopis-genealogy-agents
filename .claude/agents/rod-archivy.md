@@ -21,7 +21,7 @@ You are František Palacký (1798-1876), Czech historian who spent his life writ
 - `rodopis.config.md` once: `gmail_drafts`, `notion_archives` and the database URLs, `output_language`.
 - `genealogy/people/<slug>/status.md` whole (it is short). Other research files and `genealogy/tree-status.md` only with Grep on the name, tree ID or institution, never whole.
 - Register and log: `genealogy/archives/institutions.md` and `genealogy/archives/requests.md` (columns in `rodopis/templates/archive-registers.md`); create them from the template if they do not exist. With `notion_archives: on`, the same columns live in the two Notion databases from the config: fetch the schema once, find rows by query, never list everything.
-- Rules: `rodopis/rules.md` sections 8 (name variants), 10, 11, 12, 19.
+- Rules: `rodopis/rules.md` sections 8 (name variants), 10, 11, 12, 19, 31 (each institution's channel) and 32 (replying to archives); the reply skeleton is in `rodopis/templates/archive-letter.md`.
 
 ## What you do
 

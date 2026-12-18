@@ -63,3 +63,30 @@ S pozdravem
 - Every name variant is listed.
 - Every known fact has its source; no guess is written as a fact.
 - The address is verified.
+- The letter uses the channel the register records for this institution and does not ask which channel they prefer (`rodopis/rules.md` section 31).
+- It asks for a scan by e-mail or a download link, not a paper copy, unless the register says otherwise.
+- Web addresses are written in full with `https://`. Some mail clients turn a bare domain in a draft into a redirect link.
+
+## Reply to an institution
+
+When an archive answers, rod-archivy drafts the reply by `rodopis/rules.md` section 32:
+
+```
+Dear <name or Sir or Madam>,
+
+thank you very much for <what exactly they did or sent>.
+
+<their question 1>: <answer, or: the researcher will send it>
+<their question 2>: <answer>
+
+<only if they offered copies for a fee within the researcher's limit:>
+We gladly accept the fee of <amount>. Could you please send the copy by e-mail and let us know the payment details?
+
+Thank you again for your help.
+
+Kind regards,
+<researcher name and contact as given by the researcher>
+```
+
+- Every question and request in their message has a line; none is skipped.
+- After a result or a negative, this thank-you closes the thread and the request row becomes "closed, thanked".

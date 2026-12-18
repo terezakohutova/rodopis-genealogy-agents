@@ -82,6 +82,10 @@ In doubt the auditor marks a point as missing, never as done.
 - Accept only true matches; record rejected ones and why in `genealogy/tree-status.md`.
 - Do not import data from other trees wholesale. If another tree cites a register, take the pointer and read the register.
 - When many matches agree on a date and a physical source says otherwise, the physical source wins and the conflict goes into the citation.
+- Work the queue to zero by hand: certain matches confirmed, everything else rejected with a reason, no scripts against the site ([rules.md](rules.md) rule 33).
+- Twins and namesakes: with the same birth date, check the name and the death too. A card in another tree with only parents and no dates can fit a father and his son, or two siblings of the same name: do not confirm it.
+- Before confirming a match whose evidence is a baptism, look at the siblings in the other tree: a sister or brother with the same first name may own that baptism.
+- Before an approved rejection or merge is carried out, re-check it on the live card ([rules.md](rules.md) rule 28).
 
 ## "Not in the index" is not "excluded by the source"
 
@@ -100,6 +104,7 @@ When an index returns nothing, first test whether it covers that record type, pl
 - **Real stop conditions only:** end of the unit by the traversal order, missing access, a card that cannot be edited, a technical failure, a daily limit of the platform. If a run ends for any other reason, write that sentence literally ("stopping without a stop condition, reason: X") into the report and the status.
 - **After a crash,** compare the last ticked card with the last written status entry and fill in the missing finds before going on.
 - **Only one person may be half done** at any time. Findings in files do not pile up: research files are material, the work is done when it is in the tree.
+- **Long work in parallel sessions:** when tree entry, the family website and portraits each run as their own long session, follow [tab-loop.md](tab-loop.md): one writer per shared resource, each session hands over to its successor.
 - **Do not end a run with a question when the answer can be looked up.** Questions that really need the researcher go into `status.md` under "Questions for the researcher"; continue with another gap.
 
 ## Token thrift

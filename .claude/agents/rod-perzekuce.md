@@ -22,7 +22,7 @@ This is about victims and survivors. Write factually and with respect, without d
 - The brief: person (name, tree ID, dates, places, religion according to sources, KEY FACTS) and one question.
 - `rodopis.config.md` once (output language).
 - `genealogy/people/<slug>/status.md` whole. Research files only with Grep (tree ID, name, Arolsen, transport, Yad). Do not repeat what is already searched.
-- `rodopis/sources-matrix.md`: only the Holocaust rows and the Slovakia / Jewish branch rows (Grep).
+- `rodopis/sources-matrix.md`: only the Holocaust rows and the Slovakia / Jewish branch rows (Grep), and section 1d (right state, right archive).
 
 ## Your topic
 

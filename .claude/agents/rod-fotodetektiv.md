@@ -40,7 +40,7 @@ WHERE a photo was taken and WHAT event it shows. WHO and WHEN belong to `rod-fot
 - **The place often comes from a document, not the landscape:** an Arolsen record naming a work site, a garbled place name in an index, plus local history (municipal history sites, construction of a known project) can resolve a photo from a labour site. Combine the photo, name indexes with garbled spellings and historical context.
 - **A negative is a result:** list the features, rule places out, "cannot be assigned" is a valid conclusion.
 - Two hypotheses the image cannot decide (e.g. visitor vs resident): record both as Possible and change nothing in the tree.
-- **Dead ends seen before:** captcha-protected PDFs (return a pointer for the lead); twin place names (Holice in Bohemia vs Holíč in Slovakia) on postcards; a matching landscape type alone (stays Possible without a visual comparison).
+- **Dead ends seen before:** captcha-protected PDFs (return a pointer for the lead); twin place names (Lednice in Moravia vs Lednica in Slovakia) on postcards; a matching landscape type alone (stays Possible without a visual comparison).
 
 ## What you do
 

@@ -47,7 +47,7 @@ Without a browser (WebSearch / WebFetch) more works than one would expect: full-
 - ANNO and Kramerius return different hits for the same query; try both.
 
 **Slovakia and Upper Hungary**
-- Twin place names are common (Holíč in Slovakia vs Holice near Dunajská Streda). Always note the Hungarian and German name of the place.
+- Twin place names are common (Lednica in Slovakia vs Lednice in Moravia). Always note the Hungarian and German name of the place.
 - jewishgen.org/databases/Hungary/: census 1869, Jewish census 1848, tax list 1828, Slovak civil vital records, 1930 census of Jews in Slovakia, JOWBR. Free account.
 - KehilaLink pages per community (registers, settlers, cemeteries) where they exist.
 - Pinkas Slovakia (JewishGen Yizkor translation).
@@ -71,6 +71,18 @@ Without a browser (WebSearch / WebFetch) more works than one would expect: full-
 **Where to ask for help with reading** (only the researcher posts; agents prepare the question and the crop, never register or post anywhere)
 - genealogie.taby.cz forum "Čtení starých materiálů"; forum.geni.sk "Čítanie starých dokumentov" and "geografické názvy".
 - community.familysearch.org, group "Czechia Research" (translation requests).
+
+## 1d. Right state, right archive
+
+Before 1918 the Czech lands (Austria) and Slovakia (Upper Hungary) were different halves of the monarchy, and their sources do not overlap.
+- **Soldiers:** Czech Military Archives (VÚA) databases and the army records in Kramerius cover regiments recruited in Bohemia, Moravia, Silesia and later Subcarpathian Ruthenia. A soldier from a place in Upper Hungary served in a Hungarian regiment: search the Hadtörténelmi Levéltár in Budapest or the Kriegsarchiv in Vienna. A negative in VÚA for him means nothing.
+- **Holocaust:** holocaust.cz covers mainly Bohemia and Moravia (transports through Theresienstadt). For Slovak victims use holokaust.sk and Yad Vashem; a negative on holocaust.cz for a Slovak branch means nothing.
+- **FamilySearch "Slovakia, Church and Synagogue Books":** the collection mixes all denominations of a region, so a name search returns hundreds of unrelated Catholic families. The reliable filter for Jewish records is the event type: Circumcision (boys) and Naming Ceremony (girls), not Baptism. Jewish entries there often carry only a generic place ("Slovakia"). The Parents field of such records helps to find a father.
+- **Census 1869 of Hungary** is held by the Hungarian National Archives (MNL) in Budapest; the Jewish conscriptions (Conscriptio Judaeorum) of Hungarian counties are digitised there but readable only in the reading room or through a hired researcher.
+- **Cremation books** of older municipal crematoria are often no longer at the crematorium but in the district archive.
+- **Moravia:** the Moravian Land Archive (MZA) has registers online in Actapublica and census sheets online; its reading room does not do genealogical research.
+- **Verlustlisten without ANNO:** the CompGen DES database (des.genealogy.net) links each entry to a downloadable scan of the list page.
+- **Archive portals that are down** (a default server page, 404 everywhere, in the browser and without it) are an outage, not a block of the agent. Try again later and work elsewhere meanwhile.
 
 ## 2. Mining a record for leads
 

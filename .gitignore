@@ -8,3 +8,8 @@ genealogy/
 *DNA*.csv
 __pycache__/
 .claude/settings.local.json
+# Built ancestor site and deploy folders (web/deploy.md)
+out/
+_deploy*/
+_deploy*.manifest.json
+*.lock/
