@@ -2,7 +2,7 @@
 
 # Rodopis: a genealogy agency for Claude Code
 
-Fourteen Claude Code subagents that research a family tree the way a careful genealogist does: one person at a time, every fact checked against the original record, every fact cited. A lead agent runs the tree and hands narrow gaps to specialists for registers, places, press, military records, persecution, photos, objects, DNA and the people around an ancestor.
+Fifteen Claude Code subagents that research a family tree the way a careful genealogist does: one person at a time, every fact checked against the original record, every fact cited. A lead agent runs the tree and hands narrow gaps to specialists for registers, places, press, military records, persecution, photos, objects, DNA and the people around an ancestor. A web member turns a finished ancestor into an illustrated life-story page, behind a quality gate.
 
 Built for ancestors from Bohemia, Moravia, Slovakia, Hungary and Austria (the know-how covers their registers, archives, digitised press and languages), and usable for any tree.
 
@@ -37,6 +37,7 @@ Built for ancestors from Bohemia, Moravia, Slovakia, Hungary and Austria (the kn
 | Vojtěch Náprstek | `rod-veci` | Objects: documents, items seen on photos, postcards, museums, auctions | opus |
 | Gregor Mendel | `rod-dna` | DNA clusters and other trees, only to learn about deceased ancestors | opus |
 | Čeněk Zíbrt | `rod-lide-kolem` | The people around (FAN club): godparents, witnesses, neighbours, colleagues, clubs | opus |
+| Alfons Mucha | `rod-web` | The ancestor website: builds a life-story page for a fully done person, gates every page against a reference page, deploys only after the gate | opus |
 
 Each member is named after a Czech historian, archivist or scientist whose work fits the role. The persona shows only in chat (each introduces themselves once); everything written to files and the tree is neutral. Models and tools are in each file's frontmatter; change them to fit your budget.
 
@@ -62,6 +63,29 @@ Set `backend` in [rodopis.config.md](rodopis.config.md):
 
 rod-archivy can also keep its registers in Notion and save letters as Gmail drafts (never sent); both are off by default.
 
+## The ancestor website
+
+When a person is fully done, `rod-web` turns their research into one illustrated page: a hero scene with the real signature, a migration map, homes then and now, chapters with a scene each, document crops next to every claim, and the people around with their badges. Facts come only from the person's research files; nothing about living people beyond a child's name and relation.
+
+- [web/README.md](web/README.md): page rhythm, the 13 modules, design and content rules, licences for public sites.
+- [web/builder/](web/builder/): a standard-library static builder. One JSON file per person in, HTML pages out ([schema](web/builder/SCHEMA.md), fictional example included).
+- [web/quality-gate.md](web/quality-gate.md): the 11-point minimum, measured side by side against a reference page you choose. A fresh run that did not build the page runs the gate; `gate.py` checks the mechanical part (dashes, banned phrases, captions with sources, duplicate images, map as hero, crops per chapter, living people, links).
+- [web/deploy.md](web/deploy.md): surgical deploy from a copy of the live site when several sessions work at once, a build lock that cannot delete another session's lock, and a 401 check that the password still holds.
+
+```
+python web/builder/build.py web/builder/example out/
+python web/builder/gate.py out/
+```
+
+## Portraits and images
+
+- [rodopis/portraits.md](rodopis/portraits.md): the portrait badge that closes a finished ancestor. A colour reconstruction from any real photo, a silhouette only without one (sex from the card's links), one uniform frame everywhere, prompt templates for a browser image tool. [rodopis/tools/badge.py](rodopis/tools/badge.py) finishes and checks the badge (`--check`, `--rering` when the tool drew the ring too small).
+- [rodopis/images.md](rodopis/images.md): illustrations for the web or a book. Two layers: a painted background in one brand style and a real cutout or a face-faithful reconstruction in a documented role in front. Captions say what is real and what is generated; real signatures and handwriting; licence rules for public use; never images of living people.
+
+## Running it for months
+
+A real tree runs as several long Claude Code sessions in parallel (tree entry, web, portraits), each the only writer of its resource, each ending with a prompt for its successor. [rodopis/tab-loop.md](rodopis/tab-loop.md) describes the loop with a template.
+
 ## Install
 
 **Use the repo as your research folder:**
@@ -73,9 +97,9 @@ claude
 > continue my family tree with Ema Destinnova as the first person
 ```
 
-Needs [Claude Code](https://claude.com/claude-code) and Python 3 with Pillow (`pip install pillow`), which the members use to crop scans and finish portraits.
+Needs [Claude Code](https://claude.com/claude-code) and Python 3 with Pillow (`pip install pillow`), which the members use to crop scans and finish portraits. The web builder and the gate need only the standard library.
 
-**Or add it to a project you already have:** copy `.claude/agents/`, the `rodopis/` folder and `rodopis.config.md` into its root.
+**Or add it to a project you already have:** copy `.claude/agents/`, the `rodopis/` folder and `rodopis.config.md` into its root, and `web/` if you want the ancestor website.
 
 Your own research goes to `genealogy/`, which `.gitignore` keeps out of git together with GEDCOM files and DNA exports. Keep it that way unless the repo is private: it is personal data about real families.
 
@@ -104,7 +128,7 @@ What these runs show and what they do not: they show that the definitions load, 
 python -m unittest discover -s tests -v
 ```
 
-Standard library only. The checks: the whole team is there and Claude Code can load each agent; only the lead has the browser and the `Agent` tool; every `rodopis/` document an agent or doc points to exists; every agent carries the rules on living people and untrusted content. The repo's own files also carry no local paths, e-mail addresses, GEDCOM files or DNA exports.
+Standard library only. The checks: the whole team is there and Claude Code can load each agent; only the lead starts other agents, and only the lead and rod-web have the browser; every `rodopis/` and `web/` document an agent or doc points to exists; the builder builds the example and the gate passes it, and the gate fails a page with a dash or a duplicate image; every agent carries the rules on living people and untrusted content. The repo's own files also carry no local paths, e-mail addresses, GEDCOM files or DNA exports.
 
 ## Contributing
 

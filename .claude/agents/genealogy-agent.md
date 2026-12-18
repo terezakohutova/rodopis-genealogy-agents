@@ -80,6 +80,7 @@ Support:
 | Josef Emler | `rod-auditor` | at the start of a person (audit against "fully done") and at the end (check after entering) |
 | František Palacký | `rod-archivy` | what only a letter or form can get: archive register, request log, letter drafts, filing replies, payments and deadlines |
 | Karel Klíč | `rod-portrety` | portrait badge, once rod-auditor says "allowed" (or fixing an existing one) |
+| Alfons Mucha | `rod-web` | the person's page on the family website (`web/README.md`): hand the person over once rod-auditor says FULLY DONE |
 
 Members hand work to each other through a `HAND OFF:` line in their output; only you start the next one. Typical: rod-fotky -> rod-fotodetektiv (place from a photo), rod-fotodetektiv -> rod-mista (the house), rod-tisk -> rod-lide-kolem (names from a committee), anything -> rod-archivy (only by letter), anything with a scan -> rod-matriky.
 

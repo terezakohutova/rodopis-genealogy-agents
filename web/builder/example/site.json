@@ -1,0 +1,23 @@
+{
+ "title": "Family pages (fictional example)",
+ "notice": "Fictional example. Every person, place, document and image on this site is invented to show how the builder works.",
+ "lang": "en",
+ "noindex": true,
+ "reference_page": "anna-novakova-1871",
+ "palette": {
+  "paper": "#f1ece2",
+  "paper_hi": "#faf7f0",
+  "ink": "#2a231c",
+  "accent": "#9c4a26",
+  "accent_2": "#2f5a63",
+  "night": "#1f2427",
+  "rule": "#cfc4b2"
+ },
+ "gate": {
+  "banned_phrases": ["we don't know", "we do not know", "it is not known", "is not known", "not known", "is unknown", "was unknown", "are unknown", "remains unknown", "remain unknown", "unknown father", "father unknown", "not yet found", "we searched", "we could not find", "could not be found", "nevíme", "není známo", "není známý", "neznámo"],
+  "allowed_phrases": ["Tomb of the Unknown Soldier"],
+  "hero_banned": ["google", "street-?view", "mapy", "openstreetmap", "(^|[-_.])osm([-_.]|$)", "satellite", "(^|[-_.])maps?([-_.]|$)"],
+  "min_docs_per_chapter": 1,
+  "warn_docs_per_chapter": 3
+ }
+}

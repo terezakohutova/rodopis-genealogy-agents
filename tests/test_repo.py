@@ -7,6 +7,10 @@ files carry no dashes or obvious personal data.
 import glob
 import os
 import re
+import shutil
+import subprocess
+import sys
+import tempfile
 import unittest
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
@@ -17,7 +21,9 @@ TEAM = [
     'genealogy-agent', 'rod-auditor', 'rod-archivy', 'rod-portrety',
     'rod-matriky', 'rod-mista', 'rod-tisk', 'rod-vojna', 'rod-perzekuce',
     'rod-fotky', 'rod-fotodetektiv', 'rod-veci', 'rod-dna', 'rod-lide-kolem',
+    'rod-web',
 ]
+BROWSER_AGENTS = ('genealogy-agent', 'rod-web')
 
 
 def read(path):
@@ -63,9 +69,10 @@ class TestAgents(unittest.TestCase):
             tools = frontmatter(agent_path(name)).get('tools', '').split(', ')
             if name == 'genealogy-agent':
                 self.assertIn('Agent', tools)
-                continue
-            self.assertNotIn('Agent', tools, name)
-            self.assertFalse([t for t in tools if 'claude-in-chrome' in t], name)
+            else:
+                self.assertNotIn('Agent', tools, name)
+            if name not in BROWSER_AGENTS:
+                self.assertFalse([t for t in tools if 'claude-in-chrome' in t], name)
 
     def test_lead_lists_every_member(self):
         lead = read(agent_path('genealogy-agent'))
@@ -87,7 +94,7 @@ class TestReferences(unittest.TestCase):
     def test_every_rodopis_path_mentioned_exists(self):
         missing = []
         for path in text_files():
-            for ref in re.findall(r'`(rodopis/[\w./-]+\.md)`', read(path)):
+            for ref in re.findall(r'`((?:rodopis|web)/[\w./-]+\.(?:md|py|json|css|sh))`', read(path)):
                 if not os.path.exists(os.path.join(REPO, ref)):
                     missing.append(f'{os.path.relpath(path, REPO)} -> {ref}')
         self.assertEqual(missing, [])
@@ -102,6 +109,264 @@ class TestReferences(unittest.TestCase):
                 if not os.path.exists(os.path.normpath(os.path.join(os.path.dirname(md), target))):
                     broken.append(f'{os.path.relpath(md, REPO)} -> {target}')
         self.assertEqual(broken, [])
+
+
+BUILDER = os.path.join(REPO, 'web', 'builder')
+EXAMPLE_PAGE = 'anna-novakova-1871.html'
+
+
+def run(script, *args):
+    return subprocess.run([sys.executable, os.path.join(BUILDER, script)] + list(args),
+                          capture_output=True, text=True, encoding='utf-8')
+
+
+class TestWebBuilder(unittest.TestCase):
+    """The ancestor site builder builds the fictional example and the gate catches problems."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.mkdtemp()
+        cls.out = os.path.join(cls.tmp, 'out')
+        cls.build = run('build.py', os.path.join(BUILDER, 'example'), cls.out)
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.tmp, ignore_errors=True)
+
+    def broken_copy(self, name, old, new):
+        dst = os.path.join(self.tmp, name)
+        shutil.copytree(self.out, dst)
+        page = os.path.join(dst, EXAMPLE_PAGE)
+        text = read(page)
+        self.assertIn(old, text)
+        with open(page, 'w', encoding='utf-8') as f:
+            f.write(text.replace(old, new, 1))
+        return dst
+
+    def test_example_builds_and_passes_the_gate(self):
+        self.assertEqual(self.build.returncode, 0, self.build.stdout + self.build.stderr)
+        self.assertTrue(os.path.isfile(os.path.join(self.out, EXAMPLE_PAGE)))
+        self.assertIn(EXAMPLE_PAGE, read(os.path.join(self.out, 'index.html')))
+        gate = run('gate.py', self.out)
+        self.assertEqual(gate.returncode, 0, gate.stdout)
+
+    def test_gate_fails_on_an_em_dash(self):
+        dst = self.broken_copy('dash', 'Forty years in one classroom', 'Forty years ' + chr(0x2014) + ' in one classroom')
+        gate = run('gate.py', dst)
+        self.assertEqual(gate.returncode, 1, gate.stdout)
+        self.assertIn('dash', gate.stdout)
+
+    def test_gate_fails_on_a_duplicate_image(self):
+        src = re.search(r'<img class="bg" src="([^"]+)"', read(os.path.join(self.out, EXAMPLE_PAGE))).group(1)
+        dst = self.broken_copy('dup', 'src="img/route-map.svg"', 'src="%s"' % src)
+        gate = run('gate.py', dst)
+        self.assertEqual(gate.returncode, 1, gate.stdout)
+        self.assertIn('used 2x', gate.stdout)
+
+    def gate_fails(self, name, old, new, expect):
+        gate = run('gate.py', self.broken_copy(name, old, new))
+        self.assertEqual(gate.returncode, 1, gate.stdout)
+        self.assertIn(expect, gate.stdout)
+
+    def test_gate_fails_on_dashes_written_as_entities(self):
+        self.gate_fails('dash_entity', 'Forty years in one classroom', 'Forty years &mdash; in one classroom', 'dash')
+        self.gate_fails('minus', 'Forty years in one classroom', 'Forty years ' + chr(0x2212) + ' in one classroom', 'dash')
+
+    def test_gate_normalises_text_before_banned_phrases(self):
+        self.gate_fails('split', 'Forty years in one classroom', 'It is un<b>known</b>', 'banned phrase')
+        self.gate_fails('nbsp', 'Forty years in one classroom', 'We&nbsp;don' + chr(0x2019) + 't  know', 'banned phrase')
+
+    def test_gate_normalises_duplicate_images(self):
+        src = re.search(r'<img class="bg" src="([^"]+)"', read(os.path.join(self.out, EXAMPLE_PAGE))).group(1)
+        self.gate_fails('dup_dot', 'src="img/route-map.svg"', 'src="./%s#x"' % src, 'used 2x')
+        self.gate_fails('dup_srcset', 'src="img/route-map.svg"', 'src="img/route-map.svg" srcset="%s 2x"' % src, 'used 2x')
+
+    def test_gate_guards_living_people(self):
+        self.gate_fails('living_alt', 'alt="Childhood photo"', 'alt="Jan born 1987 in Brno"', 'living person')
+        self.gate_fails('living_source', 'i Family album</small>', 'i Album of Jan Kowalski</small>', 'more than the first name')
+        self.gate_fails('living_nested', '<p class="who">Jan</p>',
+                        '<ul><li class="person"></li></ul><p>Kowalski</p><p class="who">Jan</p>', 'other text')
+        self.gate_fails('living_name', '<p class="who">Jan</p>', '<p class="who">Jan Novak, engineer</p>', 'first name')
+        self.gate_fails('unflagged', '<span class="years">1903-1988</span>', '<span class="years">born 1962</span>', 'no death year')
+
+    def test_gate_allows_only_what_the_builder_writes(self):
+        self.gate_fails('style', '</head>', '<style>h1::after{content:"x"}</style></head>', 'never written by the builder')
+        self.gate_fails('video', '<section class="sources">', '<video poster="img/route-map.svg"></video><section class="sources">',
+                        'never written by the builder')
+
+    def test_gate_catches_hidden_banned_phrases(self):
+        self.gate_fails('zwsp', 'Forty years in one classroom', 'Her father is unk' + chr(0x200B) + 'nown', 'banned phrase')
+        self.gate_fails('nfd', 'Forty years in one classroom', 'Nevi' + chr(0x301) + 'me', 'banned phrase')
+
+    def gate_passes(self, name, old, new):
+        gate = run('gate.py', self.broken_copy(name, old, new))
+        self.assertEqual(gate.returncode, 0, (name, gate.stdout))
+
+    def test_gate_accepts_honest_pages(self):
+        years = '<span class="years">1840-1902</span>'
+        for n, form in enumerate(('1790-?', '3. 5. 1840 - 2. 1. 1902', '* 1840 \u2020 1902', '1840-c.1902',
+                                  'ca. 1790-ca. 1850')):
+            self.gate_passes('ff_years_%d' % n, '<span class="years">1840-1902</span>', '<span class="years">%s</span>' % form)
+        self.gate_passes('ff_stillborn', '<p class="rel">Son', '<p class="rel">Son, still-born')
+        self.gate_passes('ff_august', '<p class="who">Jan</p>', '<p class="who">August</p>')
+        self.gate_passes('ff_soldier', 'Forty years in one classroom', 'Named on the Tomb of the Unknown Soldier')
+        self.gate_passes('ff_hero_alt', 'alt="Painted village schoolhouse at dawn"', 'alt="Painted schoolhouse; she draws a map"')
+
+    def test_gate_requires_real_alt_and_source(self):
+        self.gate_fails('alt_dot', 'alt="Baptism entry of Anna Horakova"', 'alt="."', 'alt text')
+        self.gate_fails('empty_src', 'i Parish register Vrbna Lhota, births 1871, folio 7</small>', '</small>', 'source line')
+
+    def test_gate_writes_its_report_on_a_narrow_console(self):
+        dst = self.broken_copy('cp1252', 'Forty years in one classroom', 'Forty years ' + chr(0x2E3A) + ' \u0161')
+        env = dict(os.environ, PYTHONIOENCODING='cp1252')
+        r = subprocess.run([sys.executable, os.path.join(BUILDER, 'gate.py'), dst], capture_output=True, env=env)
+        self.assertEqual(r.returncode, 1, r.stderr)
+        self.assertTrue(os.path.isfile(os.path.join(dst, '_gate', 'report.json')))
+
+    def test_build_lock_held_stops_the_build(self):
+        lock = os.path.join(self.tmp, 'held.lock')
+        os.mkdir(lock)
+        r = run('build.py', os.path.join(BUILDER, 'example'), os.path.join(self.tmp, 'out_lock'), '--lock', lock)
+        self.assertEqual(r.returncode, 3, r.stdout)
+        self.assertTrue(os.path.isdir(lock))
+        self.assertFalse(os.path.exists(os.path.join(self.tmp, 'out_lock')))
+        r = run('build.py', os.path.join(BUILDER, 'example'), self.out + '2', '--lock', os.path.join(self.out + '2', 'l'))
+        self.assertEqual(r.returncode, 2, r.stdout)
+
+    def test_stale_lock_is_broken_only_when_old_and_its_process_is_gone(self):
+        lock = os.path.join(self.tmp, 'stale.lock')
+        os.mkdir(lock)
+        with open(os.path.join(lock, 'who.txt'), 'w') as f:
+            f.write('pid %d started %d' % (os.getpid(), 0))
+        args = (os.path.join(BUILDER, 'example'), os.path.join(self.tmp, 'out_stale'), '--lock', lock, '--break-stale-lock', '1')
+        self.assertEqual(run('build.py', *args).returncode, 3)  # our own pid still runs
+        with open(os.path.join(lock, 'who.txt'), 'w') as f:
+            f.write('pid 999999 started 0')
+        r = run('build.py', *args)
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertIn('STALE LOCK', r.stdout)
+        self.assertFalse(os.path.exists(lock))
+
+
+class TestSurgicalDeploy(unittest.TestCase):
+    """deploy_surgical.py: copy of live plus changed files, and nothing it must refuse."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.mkdtemp()
+        cls.built = os.path.join(cls.tmp, 'built')
+        run('build.py', os.path.join(BUILDER, 'example'), cls.built)
+        with open(os.path.join(cls.built, 'evil.htm'), 'w', encoding='utf-8') as f:
+            f.write('<p>not gated</p>')
+        run('gate.py', cls.built)
+        cls.live = os.path.join(cls.tmp, 'live')
+        shutil.copytree(cls.built, cls.live)
+        for name, text in (('other.html', '<p>another session</p>'), ('_preview-wip.html', 'wip')):
+            with open(os.path.join(cls.live, name), 'w', encoding='utf-8') as f:
+                f.write(text)
+        index = os.path.join(cls.live, 'index.html')
+        with open(index, encoding='utf-8') as f:
+            text = f.read()
+        with open(index, 'w', encoding='utf-8') as f:
+            f.write(text.replace('</main>', '<a href="other.html">Other</a></main>'))
+        with open(os.path.join(cls.tmp, 'outside.txt'), 'w') as f:
+            f.write('x')
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.tmp, ignore_errors=True)
+
+    def deploy(self, to, *changed):
+        return run('deploy_surgical.py', '--live', self.live, '--built', self.built,
+                   '--to', os.path.join(self.tmp, to), '--changed', *changed)
+
+    def refused(self, to, expect, *changed):
+        r = self.deploy(to, *changed)
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn(expect, r.stdout)
+        self.assertFalse(os.path.exists(os.path.join(self.tmp, to)))
+
+    def test_refuses_paths_outside_the_built_folder(self):
+        self.refused('d_dotdot', 'leaves the built folder', '../outside.txt')
+        self.refused('d_abs', 'absolute', os.path.join(self.tmp, 'outside.txt'))
+
+    def test_refuses_ungated_pages_of_any_html_extension(self):
+        self.refused('d_htm', 'did not pass gate.py', 'evil.htm')
+
+    def test_refuses_an_index_that_drops_live_pages(self):
+        self.refused('d_index', 'other.html', 'index.html')
+
+    def test_refuses_a_page_changed_after_the_gate_even_with_old_mtime(self):
+        page = os.path.join(self.built, EXAMPLE_PAGE)
+        st, text = os.stat(page), read(page)
+        try:
+            with open(page, 'w', encoding='utf-8') as f:
+                f.write(text.replace('Forty years', 'Fifty years', 1))
+            os.utime(page, (st.st_atime, st.st_mtime))
+            self.refused('d_after', 'sha256', EXAMPLE_PAGE)
+        finally:
+            with open(page, 'w', encoding='utf-8') as f:
+                f.write(text)
+            os.utime(page, (st.st_atime, st.st_mtime))
+
+    def test_refuses_ungated_assets(self):
+        with open(os.path.join(self.built, 'img', 'new-ungated.svg'), 'w') as f:
+            f.write('<svg xmlns="http://www.w3.org/2000/svg"/>')
+        self.refused('d_asset', 'not used by a page that passed', 'img/new-ungated.svg')
+
+    def test_leaves_foreign_temp_folders_alone(self):
+        foreign = os.path.join(self.tmp, 'd_tmp.tmp-99999')
+        os.makedirs(foreign)
+        r = self.deploy('d_tmp', EXAMPLE_PAGE)
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertTrue(os.path.isdir(foreign))
+
+    def test_refuses_when_live_changed_since_the_snapshot(self):
+        snap = os.path.join(self.tmp, 'snap.json')
+        run('deploy_surgical.py', '--snapshot', self.live, snap)
+        page = os.path.join(self.live, EXAMPLE_PAGE)
+        text = read(page)
+        try:
+            with open(page, 'a', encoding='utf-8') as f:
+                f.write('<p>another session</p>')
+            r = run('deploy_surgical.py', '--live', self.live, '--built', self.built, '--to',
+                    os.path.join(self.tmp, 'd_base'), '--base', snap, '--changed', EXAMPLE_PAGE)
+            self.assertEqual(r.returncode, 1, r.stdout)
+            self.assertIn('snapshot', r.stdout)
+        finally:
+            with open(page, 'w', encoding='utf-8') as f:
+                f.write(text)
+
+    def test_copies_live_without_private_files(self):
+        r = self.deploy('d_ok', EXAMPLE_PAGE)
+        self.assertEqual(r.returncode, 0, r.stdout)
+        ok = os.path.join(self.tmp, 'd_ok')
+        self.assertTrue(os.path.isfile(os.path.join(ok, 'other.html')))
+        self.assertFalse(os.path.exists(os.path.join(ok, '_gate')))
+        self.assertFalse(os.path.exists(os.path.join(ok, '_preview-wip.html')))
+
+
+class TestBadgeTool(unittest.TestCase):
+    """rodopis/tools/badge.py rejects bad input with a one-line error and exit code 2."""
+
+    def test_bad_input_gives_exit_2_without_traceback(self):
+        try:
+            import PIL  # noqa: F401
+        except ImportError:
+            self.skipTest('Pillow not installed')
+        tool = os.path.join(REPO, 'rodopis', 'tools', 'badge.py')
+        tmp = tempfile.mkdtemp()
+        try:
+            fake = os.path.join(tmp, 'not-an-image.png')
+            with open(fake, 'w') as f:
+                f.write('text')
+            out = os.path.join(tmp, 'out.png')
+            for args in ([fake, out], [fake, out, '--size', '0'], [fake, out, '--zoom', '0'], [fake, out, '--zoom', '-1']):
+                r = subprocess.run([sys.executable, tool] + args, capture_output=True, text=True)
+                self.assertEqual(r.returncode, 2, (args, r.stderr))
+                self.assertNotIn('Traceback', r.stderr, args)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
 
 
 class TestHygiene(unittest.TestCase):

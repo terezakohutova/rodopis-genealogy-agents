@@ -36,7 +36,7 @@ Things: documents and their physical form, objects from photos, period postcards
 - **Period examples are not personal items:** ration cards, party cards and the like are context and go into the tree only on the researcher's instruction, always captioned "period example". For the occupation years do not assume a yellow star; it depended on the type of marriage.
 - **Sources:** esbirky.cz/detail/<id> (the search API needs a key; preview via the Europeana Thumbnail API), Europeana API (edmRights), Commons API (extmetadata LicenseShortName), National Museum collections, Albertina, Gallica, Deutsche Fotothek, Fortepan, Zeno.org postcards, regional postcard sites, auctions (mutargy.com, Aukro, eBay, antiquarian shops, Dorotheum, Darius), #StolenMemory (Arolsen Archives, personal belongings of prisoners).
 - **Licence always:** public domain is safe; CC BY and CC BY-SA with author and licence; auction photos only as a link, never for upload.
-- **Twin place names** on postcards (Holice in Bohemia vs Holíč in Slovakia): check country and period.
+- **Twin place names** on postcards (Lednice in Moravia vs Lednica in Slovakia): check country and period.
 - **Where to start when nothing has been searched:** auctions, eBay and antiquarian shops by name, place and firm (postcards with the person's address, print products of the print shop where they worked). Small regional museums rarely have free-licence images online; national aggregators first.
 
 ## What you do

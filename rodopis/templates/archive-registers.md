@@ -12,7 +12,7 @@ rod-archivy creates `genealogy/archives/institutions.md`, `genealogy/archives/re
 ```
 
 - **Type:** state archive, district archive, city archive, registry office, parish office, museum, memorial, other.
-- **How to apply:** e-mail / web form (link) / PDF form as attachment / data box / letter. If it is a form, rod-archivy never writes an e-mail there.
+- **How to apply:** e-mail / web form (link) / PDF form as attachment / data box / letter. If it is a form, rod-archivy never writes an e-mail there. Also how they send copies and take payments, with the date and the reply it comes from. Filled in as soon as a reply shows it; letters never ask which channel they prefer (`rodopis/rules.md` section 31).
 - **Does NOT hold:** only negatives confirmed by the institution or its official guide, each with a date and the reply it comes from (reference number or thread). Includes fonds that were destroyed or never existed, and "does no genealogical research, copies only entries with an exact date". This column prevents asking the wrong place twice; with a negative here, no letter is written (`rodopis/rules.md` section 12).
 - **Notes:** what a request must contain (their own form, a signed paper form by post, a financial limit, proof of kinship and for how old records), language and greeting that worked, reply deadlines.
 - **Contact:** only from the institution's official website or its own e-mail, with the source.
@@ -26,7 +26,7 @@ rod-archivy creates `genealogy/archives/institutions.md`, `genealogy/archives/re
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 ```
 
-- **Status:** draft / form, data prepared / sent / reply received / waiting for payment / paid / done / nothing held.
+- **Status:** draft / form, data prepared / sent / reply received / waiting for payment / paid / done / nothing held / closed, thanked. A thread is closed only after our thank-you (`rodopis/rules.md` section 32).
 - **Sent on:** filled in by the researcher (agents never send).
 - **Fee:** only as documented by the institution (e-mail, invoice, official fee list).
 - **Deadline:** pick-up, payment deadline, statutory reply period, or the date to check again.

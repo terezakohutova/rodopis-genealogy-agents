@@ -32,6 +32,10 @@ URL patterns use placeholders: `<site>` is your site key (the long ID in your tr
 - Matches for one person: `discovery-hub/<site>/matches-for-person/<indID>`; add `?matchType=1&matchStatus=32` for pending ones.
 - Research (SuperSearch) query by surname and place: `research?formId=master&formMode=1&action=query&qname=Name+ln.<Surname>&qevents-event1=Event+et.any+ep.<Place>+epmo.similar&qevents=List`; read the results with `get_page_text`.
 - Profile tabs (Details, Biography, Sources, Photos) are cheap to read with `get_page_text` after clicking the tab.
+- **Cheapest check of a person's citations:** open the profile with `#sources` at the end of the URL, wait about 3 s, `get_page_text` with a small `max_chars`. For pending matches the same with the person's match page. Two such pairs for several people fit into one `browser_batch`.
+- **Never `get_page_text` on `step=citations`:** it prints the select with every source of the tree (tens of thousands of characters).
+- **Refs change from page to page** (and with the length of the card). Always `find` first; never chain a guessed ref from a previous card. After every navigate, `find` again.
+- **Exact source name:** search the Sources page (`FP/sources.php?s=<site>&action=search&query=<word>`) and use the name exactly as written, diacritics included. Type-ahead in a source select can pick a different source with a similar prefix.
 
 ## Built in tools worth using
 
@@ -54,12 +58,30 @@ Before: copy the crops to a folder the session may upload from (see Uploading fi
 
 Order that avoids misclicks: fill the editor and URL by click first, then set the source and confidence selects (setting a select scrolls the page).
 
+More on the recipe:
+- **New event first, citation second.** Add a new event, "Save and close", reload, and only then add its citation. A citation added to an unsaved new event can end up attached to another event after saving.
+- **A source created in one panel** ("+ Add new source") is offered only in that panel's select. Close an empty second panel, save, reload `step=facts`, then cite the next event: after the reload the source is in every select.
+- **The select may look unchanged** after creating a source (still "Select source" or another source) while the hidden select already holds the new one. Check with `zoom` on the source row; if needed `find` the hidden source combobox of the open citation panel and `form_input` the exact name.
+- **New date selects with high refs** that appear after opening a citation belong to the citation's date, not the event. Change the event date through the event's own Day and Month selects (`find` "Day combobox of <event>").
+- **Occupation and education:** the "Add other fact" dialog can fail on these types (an alert, or OK adds nothing). Use `step=work` and `step=education` instead (title, place, dates, "Save and close"); the event then shows on `step=facts` and takes a citation and a photo normally.
+- **Marriage is a family event:** a citation and photo on the husband's Marriage panel show on the wife's card too; enter it once. Removing the partner link deletes that Marriage event with its citations, so re-enter them on the new couple.
+- **Family address vs personal residence:** choosing a residence type from the full list of facts can create a family event that shows on both spouses. For one person's residence, pick the personal residence type from the residence category.
+- **Attach an existing crop to another event:** in the photo dialog choose an already uploaded photo instead of uploading the same file again, so the gallery holds no duplicates.
+- **Several files into the gallery:** profile, Photos tab, "Add photos of <person>", `file_upload` with several files (around 10 MB per call), wait for "Uploaded N/N", Finish. They are tagged to the person automatically. Attaching a photo to an event still takes one file per dialog.
+- **Mother dialog:** when adding a mother from a child's card, the maiden name field is prefilled with the child's surname. Clear it or fill in the known maiden name; when adding a daughter, the surname is prefilled in the masculine form ([rules.md](../rules.md) rule 26).
+- **Before entering a baptism on a child,** check Immediate family for more children of the same name.
+- **Crops from members:** check that the crop shows the year (page header or the full scan) before uploading; registers change year in the middle of a page.
+
 ## Heavy cards (many citations)
 
 - `find` fails; use `read_page filter=interactive` with a large `max_chars`, or keyboard. End and ctrl+End may only work after all editors have loaded; dragging the scrollbar down in steps helps.
 - **Source select in a new citation panel:** open the select by clicking it, type the first letters of the source name, Return; verify with `zoom`. Typing via `type` into an unopened select can drop the text into the URL field. Sources whose names start with a diacritic sort unpredictably: rename them to an ASCII prefix.
 - **Citations silently not saved** on very large cards: add new events from the profile (Events, Add), which saves immediately, and attach the citation as a general citation on `step=citations`. Always verify on the profile after saving.
 - Very large cards can exhaust the renderer altogether. Stop on that card, record it as "not entered, technical", continue with another person.
+- On the heaviest cards (several megabytes of facts page) even photo links to events may fail to save repeatedly. Fallback: a biography note (`step=biography`) with the citation text, then verify on the profile's Biography tab. Do not try the facts page of that card again in the same run.
+- On a heavy facts page `find` searches only the top of the page: press End, then `read_page filter=interactive` to reach "Save and close" or the upload dialog.
+- The event edit dialog on the profile (hover over an event, Edit) has only date, age, place and description; it cannot attach a photo.
+- When reading saved values back from the edit form, text can come back with HTML entities (`&aacute;`). Decode before comparing, otherwise a saved value looks missing and gets entered twice.
 
 ## Sources
 
@@ -87,7 +109,14 @@ Order that avoids misclicks: fill the editor and URL by click first, then set th
 - **Remove a wrong link:** tree view rooted at the person, left panel, More, "Remove connection", choose "From parents" or "From partner". Keeping the children with one partner is an option.
 - **Connect an existing person:** tree view, More, "Connect existing person", choose the relationship, search the name. Biological versus adoptive parents are set per couple under "Manage parents".
 - After deleting the Death event the person becomes living; set "Deceased" again on `step=essentials`.
-- **Deleting photos:** only from the gallery of the person's own profile. Never by photo ID in a URL: that deletes the photo from every card it is attached to.
+- **Deleting photos:** only from the gallery of the person's own profile. Never by photo ID in a URL: that deletes the photo from every card it is attached to. After deleting, verify on the photo's own page (it should no longer exist); the profile gallery may show a cached list for a while. Count photos after navigating to the profile URL without a hash: a hash change does not reload.
+- **Replacing a document photo with a better crop:** upload the new crop, attach it to the event, then delete the old one from the gallery (right after upload each name shows twice; open the older one and check its size before deleting).
+- **Delete an event:** profile, hover over the event, Edit, "Delete this fact", confirm.
+- **Unlink a record saved from another tree:** click the item in the profile's "saved records" box (opens the record), scroll to "This record was saved to", the three dots menu in the person's row, undo the save, confirm. Verify after reload.
+- **Merge a duplicate that has a spouse and children without deleting the family:** on the duplicate, More, "Remove connection", from partner, keep the children with the spouse; then on the spouse's card, More, "Connect existing person" as partner and as parents of the children. Personal events of the duplicate (death and others) are moved by hand. Only with the researcher's approval and a backup of both cards first ([rules.md](../rules.md) rule 14).
+- **Deleting a person who has both parents and a partner** is refused until one family link is removed. Delete a cluster from the leaves (children first, then parents). Permanent deletion is done by the researcher, see [rules.md](../rules.md) rule 34.
+- Adding a partner does not move children who already have both parents linked.
+- In the add-person dialogs, Escape in the place field closes the whole dialog without saving; pick the place by clicking a suggestion and check that the right one was taken.
 - **Profile photo (portrait badge):** click the avatar on the profile, "Remove profile photo" if needed (the old one stays in the gallery), "Choose file", `find` the file input, `file_upload`, OK.
 
 ## Smart Matches and Record Matches
@@ -99,6 +128,12 @@ Order that avoids misclicks: fill the editor and URL by click first, then set th
 - **Daily limit:** after a few hundred match pages in a day MyHeritage returns "Maximum usage reached". Do not retry in a loop: write the resume point and stop for the day.
 - **Queue instead of scrolling:** the "Matches by people" list is virtualized and does not scroll reliably. Keep the queue in `genealogy/match-queue.md` as `<indID>:<match_count>` lines, tick done ones with a prefix `x `, and navigate straight to each person's match page. To build the queue, open the matches overview yourself, note each person with pending matches as an `<indID>:<match_count>` line (the indID is in the person's profile URL), or ask the lead to collect them page by page with `find`; never by scrolling the virtualized list.
 - When a list stops scrolling and screenshots time out, `get_page_text` still reads the whole DOM.
+- **Queue policy:** work the queue to zero, certain matches confirmed, everything else rejected with a reason, one by one by hand, no scripts against the site ([rules.md](../rules.md) rule 33).
+- **Confirm without the wizard:** "Review match" (navigate to the link's own URL read with `read_page`, which is more reliable than clicking), `find` "Confirm match", click, wait about 3 s, then navigate on. The "Extract info" wizard that opens can be left; navigating away imports nothing. Check that the pending counter dropped by one.
+- **Same record on a duplicate card:** the record URL carries the person's ID; the match can be confirmed for the other card of the same person too, then deal with the duplicate.
+- **Persons with more than about 20 matches:** the match list loads lazily; scroll to the end first, or some matches stay unprocessed.
+- **Record Match with a grave photo** (e.g. BillionGraves): open the grave page, read the inscription yourself from a zoomed crop; confirm and cite only when birth and death agree to the day.
+- **Daily limits also exist for profile photo uploads and for event edits** from the profile. The dialog then shows only "You have reached the maximum daily usage of this feature". Stop that kind of work for the day; the last edit before the message may not have been saved, so check it the next day. The limit is per account, across all sessions.
 
 ## Record collections on MyHeritage
 
@@ -121,5 +156,7 @@ Order that avoids misclicks: fill the editor and URL by click first, then set th
 
 ## Rate limits and errors
 
+- Fetching dozens of photo pages in a row triggers HTTP 429, after which pages look logged out for a while. Do not scan photo pages in bulk.
+- The agent's tab group can disappear in the middle of a run, losing anything unsaved. Save right after every upload.
 - HTTP 429 or a stalled MyHeritage page: do not end the run. Wait, do work outside MyHeritage meanwhile (member output, `status.md`, crops), then retry.
 - Paywalled features (e.g. a full profile edit form on some plans): report to the researcher instead of working around it.

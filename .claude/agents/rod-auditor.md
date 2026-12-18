@@ -33,7 +33,7 @@ A point is met when it is in the tree with a citation and a crop (backend `myher
 8. Workplace, school, clubs, church or synagogue, cemetery and grave, institution: then and now.
 9. Layer "objects and photos" (`research/NN-objects-and-photos.md` or equivalent).
 10. Period context of the place in the key years.
-11. Everything verified is entered (in the tree, or in `pending-tree-edits.md` marked as entered) with a citation and a whole-entry crop, in the uniform format: occupation literally plus today's equivalent, diacritics kept; nothing Possible or Speculative entered as fact (`rodopis/rules.md`).
+11. Everything verified is entered (in the tree, or in `pending-tree-edits.md` marked as entered) with a citation and a whole-entry crop, in the uniform format: occupation literally plus today's equivalent, diacritics kept; nothing Possible or Speculative entered as fact (`rodopis/rules.md`); surname spelling settled from the person's own signature and women in the feminine form where the language has one (sections 25, 26).
 12. Portrait badge: deceased only (death date in the tree, or death documented by a transport or memorial record); from a photo when any real photo exists; silhouette only without a photo; a new badge only for a fully done person. An existing badge is never removed: missing points are gaps to finish, not a reason to take it down.
 
 ## Who gets which gap

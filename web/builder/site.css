@@ -1,0 +1,90 @@
+/* Ancestor site. The palette and fonts above come from site.json; change them there. */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:19px;line-height:1.55}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--accent)}
+h1,h2,h3{font-family:var(--heading);font-weight:700;line-height:1.05;margin:0 0 .4em;text-transform:uppercase;letter-spacing:.01em}
+h1{font-size:clamp(40px,7vw,96px)}
+h2{font-size:clamp(28px,4vw,52px)}
+h3{font-size:clamp(20px,2.2vw,28px)}
+.lab{font-family:var(--heading);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0 0 .6em}
+.years{white-space:nowrap;color:var(--accent-2)}
+nav.top{padding:10px clamp(16px,4vw,56px);font-family:var(--heading);text-transform:uppercase;letter-spacing:.12em;font-size:14px;background:var(--night)}
+nav.top a{color:var(--paper-hi);text-decoration:none}
+.notice{margin:0;padding:8px clamp(16px,4vw,56px);background:var(--accent);color:var(--paper-hi);font-size:15px}
+main>section{padding:clamp(28px,5vw,72px) clamp(16px,5vw,72px)}
+.paper{background:var(--paper-hi);border-top:3px solid var(--rule)}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--ink);opacity:.8;margin-top:6px}
+small.src{display:block;font-size:12px;opacity:.75}
+
+/* Hero: full-width scene, the person in front, real signature, three facts */
+.hero{position:relative;min-height:min(88vh,780px);display:flex;align-items:flex-end;background:var(--night);overflow:hidden}
+.hero-art,.scene-art{position:absolute;inset:0}
+.hero-art img.bg,.scene-art img.bg{width:100%;height:100%;object-fit:cover}
+.hero-art img.figure,.scene-art img.figure{position:absolute;bottom:0;left:6%;height:86%;width:auto;filter:drop-shadow(0 18px 28px rgba(0,0,0,.45))}
+.scene-art img.figure+img.figure{left:auto;right:42%}
+.hero-art figcaption,.scene-art figcaption{position:absolute;left:12px;bottom:6px;color:var(--paper-hi);max-width:40%}
+.hero-card,.scene .card,.closing .card,.head-card{position:relative;margin-left:auto;max-width:560px;background:var(--paper-hi);padding:clamp(18px,3vw,36px);box-shadow:0 18px 36px rgba(0,0,0,.35)}
+.hero-card .name{font-size:24px;margin:0}
+.hero-card .relation{font-style:italic;margin:.3em 0}
+.facts{margin:.8em 0 0;padding-left:1.2em;font-size:21px}
+figure.signature img{max-height:90px;width:auto;mix-blend-mode:multiply}
+
+/* Migration map and addresses: places only, then large and today small */
+.map img{width:100%;max-width:1100px;margin:0 auto}
+.places,.addresses ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.pair{display:flex;gap:10px;align-items:flex-end}
+.pair figure:first-child,.pair .empty:first-child{flex:3}
+.pair .now,.pair .empty.small{flex:1}
+.now img{max-width:160px}
+.empty{min-height:150px;background:repeating-linear-gradient(45deg,transparent 0 10px,var(--rule) 10px 11px)}
+.empty.small{min-height:80px}
+
+/* Chapters: header with the place, scene, series, story with document crops per claim */
+.chapter-head{position:relative;min-height:340px;display:flex;align-items:flex-end;overflow:hidden;background:var(--night)}
+.head-bg{position:absolute;inset:0}
+.head-bg img{width:100%;height:100%;object-fit:cover;opacity:.75}
+.head-bg figcaption{position:absolute;right:12px;bottom:6px;color:var(--paper-hi)}
+.head-card{margin-left:0}
+.scene,.closing{position:relative;min-height:min(80vh,680px);display:flex;align-items:center;overflow:hidden;background:var(--night)}
+.series .strip{display:flex;gap:16px;overflow-x:auto;padding:10px 0 18px}
+.series .strip figure{flex:0 0 min(320px,80vw);background:var(--paper-hi);padding:10px;box-shadow:0 8px 18px rgba(0,0,0,.2)}
+.claim{display:flex;flex-wrap:wrap;gap:20px 36px;align-items:flex-start;max-width:1200px;margin:0 auto 28px}
+.claim>p{flex:1 1 380px;margin:0}
+.docs{flex:1 1 300px;display:flex;flex-wrap:wrap;gap:16px}
+figure.doc{flex:1 1 220px;background:var(--paper);padding:8px;box-shadow:0 6px 14px rgba(0,0,0,.22);transform:rotate(-.6deg)}
+figure.doc:nth-child(even){transform:rotate(.7deg)}
+.voice blockquote{max-width:820px;margin:0 auto;font-size:clamp(22px,2.6vw,32px);font-style:italic;border-left:6px solid var(--accent);padding-left:24px}
+.voice footer{font-size:16px;font-style:normal;margin-top:10px}
+.episode .steps{list-style:none;padding:0;max-width:900px;margin:0 auto}
+.episode .step{position:sticky;top:20px;background:var(--paper-hi);padding:18px;margin-bottom:60vh;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.episode .step:last-child{margin-bottom:0}
+.cutout{display:flex;justify-content:center;background:var(--paper)}
+.cutout-fig img{max-height:520px;width:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.35))}
+
+/* What they wore, closing, people around */
+.vitrine{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
+.people .group ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:24px}
+.person{width:170px;text-align:center}
+.person figure.badge img,.person figure.childhood img{width:120px;height:120px;border-radius:50%;object-fit:cover;margin:0 auto}
+.person .who{font-weight:700;margin:.4em 0 0}
+.person .rel{margin:0;font-size:16px}
+.sources ol{font-size:15px}
+.index ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.index a{display:block;padding:14px;background:var(--paper);text-decoration:none;color:var(--ink);border-left:5px solid var(--accent)}
+
+/* Calm motion only */
+@media (prefers-reduced-motion:no-preference){
+  .hero-art img.bg,.scene-art img.bg{animation:drift 30s ease-in-out infinite alternate}
+  @keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.06) translateY(-1%)}}
+}
+@media (max-width:700px){
+  body{font-size:18px}
+  .hero,.scene,.closing{flex-direction:column;align-items:stretch;min-height:0}
+  .hero-art,.scene-art{position:relative;height:62vh}
+  .hero-art img.figure,.scene-art img.figure{height:80%}
+  .hero-art figcaption,.scene-art figcaption{max-width:90%}
+  .hero-card,.scene .card,.closing .card{margin:0}
+}

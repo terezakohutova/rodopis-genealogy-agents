@@ -33,8 +33,15 @@ Edit the values after the colons. Every agent reads this file once at the start 
 
 - portrait_size: 800
 - ring_colour: #E8792B
+- badge_background: #F3EEE6
+  - Plain colour outside the ring. Pass both colours to `rodopis/tools/badge.py` (`--ring`, `--background`); workflow in `rodopis/portraits.md`.
 - signature: none
   - Short text drawn small on the badge, e.g. your initials. `none` for no signature.
+
+## Ancestor website
+
+- web_deploy: off
+  - `on`: rod-web may run the deploy command and the 401 password check itself, only after a page passed the quality gate. `off`: rod-web prints both commands for you. See `web/deploy.md`.
 
 ## Run limits
 
