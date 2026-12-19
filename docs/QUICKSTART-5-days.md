@@ -4,7 +4,7 @@ For someone who wants a password-protected family site with a tree, a map of pla
 
 ## Before day 1 (one hour)
 
-1. Clone the repo, open it in Claude Code. The agents in `.claude/agents/` load by themselves.
+1. Clone the repo, open it in Claude Code. The agents in `.claude/agents/` load by themselves. Switch on the hooks ([../rodopis/setup.md](../rodopis/setup.md)): copy `.claude/settings.example.json` to `.claude/settings.json`.
 2. Fill in [../rodopis.config.md](../rodopis.config.md): your tree backend (MyHeritage or a local GEDCOM), language, who the owner of the tree is.
 3. Create your private data folders `genealogy/` and `genealogy/web/` (ignored by git). Put your GEDCOM export there if you have one. Never commit it.
 4. Collect what the family has: photos (scan at 600 dpi), documents, letters, signatures. One folder per person.

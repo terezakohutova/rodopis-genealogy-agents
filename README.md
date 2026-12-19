@@ -88,7 +88,7 @@ python web/builder/gate.py out/
 
 ## Running it for months
 
-A real tree runs as several long Claude Code sessions in parallel (tree entry, web, portraits), each the only writer of its resource, each ending with a prompt for its successor. [rodopis/tab-loop.md](rodopis/tab-loop.md) describes the loop with a template.
+A real tree runs as several long Claude Code sessions in parallel (tree entry, web, portraits), each the only writer of its resource, each ending with a prompt for its successor. [rodopis/tab-loop.md](rodopis/tab-loop.md) describes the loop with a template. Hooks that enforce the key rules in code (scope, no dashes, one screenshot per page, deploy and push only on your marker, letters only to your list of archives, no session end without a log entry), an example `.claude/settings.json` and a tab opener: [rodopis/setup.md](rodopis/setup.md).
 
 ## Install
 

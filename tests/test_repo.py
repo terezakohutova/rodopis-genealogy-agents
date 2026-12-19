@@ -6,6 +6,7 @@ files carry no dashes or obvious personal data.
 """
 import glob
 import os
+import json
 import re
 import shutil
 import subprocess
@@ -463,6 +464,78 @@ class TestHygiene(unittest.TestCase):
                if re.search(r'\.(ged|gedcom)$', p, re.I) or re.search(r'dna.*\.csv$', p, re.I)]
         self.assertEqual(bad, [])
 
+
+
+HOOKS = os.path.join(REPO, '.claude', 'hooks')
+
+
+AT = '@'  # addresses built at run time, so the hygiene test finds none in the source
+
+
+@unittest.skipUnless(shutil.which('node'), 'node not installed')
+class TestHooks(unittest.TestCase):
+    """The hooks in .claude/hooks allow and refuse what rodopis/setup.md says."""
+
+    def hook(self, name, payload, env=None):
+        e = dict(os.environ, **(env or {}))
+        data = payload if isinstance(payload, str) else json.dumps(payload)
+        return subprocess.run(['node', os.path.join(HOOKS, name)], input=data, capture_output=True,
+                              text=True, encoding='utf-8', env=e).stdout
+
+    def denied(self, name, payload, env=None):
+        return '"deny"' in self.hook(name, payload, env)
+
+    def test_archive_send_gate(self):
+        ok = 'podatelna' + AT + 'example-regional-archive.cz'
+        self.assertFalse(self.denied('archive-send-gate.js', {'tool_input': {'to': [ok]}}))
+        self.assertFalse(self.denied('archive-send-gate.js', {'tool_input': {'to': ['Archive <%s>' % ok.upper()]}}))
+        for to in (['x' + AT + 'gmail.com'], ['x' + AT + 'gmail.com, ' + ok], ['x' + AT + 'gmail.com;' + ok], 'x' + AT + 'gmail.com, ' + ok, [],
+                   ['a' + AT + 'sub.example-regional-archive.cz']):
+            self.assertTrue(self.denied('archive-send-gate.js', {'tool_input': {'to': to}}), to)
+        self.assertTrue(self.denied('archive-send-gate.js', {'tool_input': {'to': [ok], 'bcc': ['y' + AT + 'seznam.cz']}}))
+        self.assertTrue(self.denied('archive-send-gate.js', 'garbage'))
+
+    def test_deploy_gate(self):
+        env = {'USERPROFILE': self.tmp, 'HOME': self.tmp}
+        for cmd in ('git push', 'git -C x push origin main', 'npx ntl deploy --prod', 'netlify deploy --dir _deploy',
+                    'curl -X POST https://api.netlify.com/api/v1/sites/x/deploys', 'touch ~/.claude-deploy""-ok'):
+            self.assertTrue(self.denied('deploy-gate.js', {'tool_input': {'command': cmd}}, env), cmd)
+        self.assertFalse(self.denied('deploy-gate.js', {'tool_input': {'command': 'git status'}}, env))
+        open(os.path.join(self.tmp, '.claude-deploy-ok'), 'w').close()
+        self.assertFalse(self.denied('deploy-gate.js', {'tool_input': {'command': 'git push'}}, env))
+
+    def test_scope_guard(self):
+        env = {'CLAUDE_PROJECT_DIR': REPO}
+        for p in ('..', 'genealogy/../../x', '~/.ssh/id_rsa', os.path.dirname(REPO)):
+            self.assertTrue(self.denied('scope-guard.js', {'tool_input': {'path': p}}, env), p)
+        self.assertFalse(self.denied('scope-guard.js', {'tool_input': {'file_path': os.path.join(REPO, 'README.md')}}, env))
+
+    def test_no_dash_guard(self):
+        for text in ('a ' + chr(0x2014) + ' b', '1914' + chr(0x2013) + '1918', 'a &mdash; b'):
+            self.assertTrue(self.denied('no-dash-guard.js', {'tool_name': 'Write', 'tool_input': {'content': text}}), text)
+        self.assertFalse(self.denied('no-dash-guard.js', {'tool_name': 'Edit', 'tool_input': {'new_string': '1914-1918'}}))
+
+    def test_closeout_guard(self):
+        proj = os.path.join(self.tmp, 'proj')
+        os.makedirs(os.path.join(proj, 'genealogy'))
+        tr = os.path.join(self.tmp, 't.jsonl')
+        line = {'timestamp': '2020-01-01T00:00:00Z', 'message': {'content': [{'type': 'tool_use', 'name': 'Edit',
+                'input': {'replace_all': False, 'file_path': os.path.join(proj, 'genealogy', 'people', 'a', 'status.md')}}]}}
+        with open(tr, 'w', encoding='utf-8') as f:
+            f.write(json.dumps(line) + '\n')
+        env = {'CLAUDE_PROJECT_DIR': proj}
+        self.assertIn('"block"', self.hook('closeout-guard.js', {'transcript_path': tr}, env))
+        self.assertEqual(self.hook('closeout-guard.js', {'transcript_path': tr, 'stop_hook_active': True}, env), '')
+        import datetime
+        with open(os.path.join(proj, 'genealogy', 'LOG.md'), 'w', encoding='utf-8') as f:
+            f.write('## %s\n- done\n' % datetime.date.today().isoformat())
+        self.assertEqual(self.hook('closeout-guard.js', {'transcript_path': tr}, env), '')
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
 
 if __name__ == '__main__':
     unittest.main()

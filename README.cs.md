@@ -51,6 +51,9 @@ Skutečný strom běží v několika souběžných session Claude Code (zápis d
 
 ## Instalace
 
+Hooky, které klíčová pravidla hlídají kódem (jen složka projektu, žádné dlouhé pomlčky, jeden screenshot na stránku, deploy a push jen na vaši značku, dopisy jen archivům ze seznamu, konec session jen se zápisem do logu), ukázkový `.claude/settings.json` a otevírání tabů: [rodopis/setup.md](rodopis/setup.md).
+
+
 ```
 git clone https://github.com/terezakohutova/rodopis-genealogy-agents
 cd rodopis-genealogy-agents
