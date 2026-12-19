@@ -4,20 +4,203 @@
  "lang": "en",
  "noindex": true,
  "reference_page": "anna-novakova-1871",
- "palette": {
-  "paper": "#f1ece2",
-  "paper_hi": "#faf7f0",
-  "ink": "#2a231c",
-  "accent": "#9c4a26",
-  "accent_2": "#2f5a63",
-  "night": "#1f2427",
-  "rule": "#cfc4b2"
- },
  "gate": {
-  "banned_phrases": ["we don't know", "we do not know", "it is not known", "is not known", "not known", "is unknown", "was unknown", "are unknown", "remains unknown", "remain unknown", "unknown father", "father unknown", "not yet found", "we searched", "we could not find", "could not be found", "nevíme", "není známo", "není známý", "neznámo"],
-  "allowed_phrases": ["Tomb of the Unknown Soldier"],
-  "hero_banned": ["google", "street-?view", "mapy", "openstreetmap", "(^|[-_.])osm([-_.]|$)", "satellite", "(^|[-_.])maps?([-_.]|$)"],
+  "banned_phrases": [
+   "we don't know",
+   "we do not know",
+   "it is not known",
+   "is not known",
+   "not known",
+   "is unknown",
+   "was unknown",
+   "are unknown",
+   "remains unknown",
+   "remain unknown",
+   "unknown father",
+   "father unknown",
+   "not yet found",
+   "we searched",
+   "we could not find",
+   "could not be found",
+   "nevíme",
+   "není známo",
+   "není známý",
+   "neznámo"
+  ],
+  "allowed_phrases": [
+   "Tomb of the Unknown Soldier"
+  ],
+  "hero_banned": [
+   "google",
+   "street-?view",
+   "mapy",
+   "openstreetmap",
+   "(^|[-_.])osm([-_.]|$)",
+   "satellite",
+   "(^|[-_.])maps?([-_.]|$)"
+  ],
   "min_docs_per_chapter": 1,
-  "warn_docs_per_chapter": 3
+  "warn_docs_per_chapter": 3,
+  "repeatable": [
+   "img/sil-"
+  ]
+ },
+ "pages_title": "Life stories",
+ "tree": {
+  "label": "Direct ancestors on both sides (fictional)",
+  "title": "Family tree",
+  "intro": "Oldest at the top, the trunk leads down to today. Deceased people only; a button opens the full life story.",
+  "generations": [
+   {
+    "label": "Great-grandparents",
+    "couples": [
+     {
+      "side": "father",
+      "label": "Parents of Anna",
+      "people": [
+       {
+        "name": "Václav Horák",
+        "years": "1840-1902",
+        "sex": "m"
+       },
+       {
+        "name": "Marie Horáková",
+        "years": "1845-1911",
+        "sex": "f"
+       }
+      ]
+     },
+     {
+      "side": "mother",
+      "label": "Parents of František",
+      "people": [
+       {
+        "name": "Jan Dvořák",
+        "years": "1838-1899",
+        "sex": "m"
+       },
+       {
+        "name": "Rozálie Dvořáková",
+        "years": "c.1842-1905",
+        "sex": "f"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Grandparents",
+    "couples": [
+     {
+      "side": "father",
+      "label": "Grandparents",
+      "people": [
+       {
+        "name": "Josef Novák",
+        "years": "1868-1931",
+        "sex": "m"
+       },
+       {
+        "name": "Anna Nováková, born Horáková",
+        "years": "1871-1939",
+        "sex": "f",
+        "slug": "anna-novakova-1871",
+        "badge": {
+         "src": "placeholder:Anna, badge",
+         "alt": "Portrait badge of Anna",
+         "source": "Reconstruction from a photo (fictional placeholder)"
+        }
+       }
+      ]
+     },
+     {
+      "side": "mother",
+      "label": "Grandparents",
+      "people": [
+       {
+        "name": "František Dvořák",
+        "years": "1870-1944",
+        "sex": "m"
+       },
+       {
+        "name": "Ludmila Dvořáková",
+        "years": "1874-?",
+        "sex": "f"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "sides": {
+   "father": {
+    "title": "Horákovi",
+    "places": "Vrbná Lhota, Kamenice"
+   },
+   "mother": {
+    "title": "Dvořákovi",
+    "places": "Horní Brod"
+   }
+  }
+ },
+ "places_map": {
+  "nav": "Places",
+  "label": "Places",
+  "title": "Where the family lived",
+  "intro": "Every village and town from the life stories, on one old map. A number leads to the card below.",
+  "image": {
+   "src": "placeholder:Old map of the whole region (fictional)",
+   "alt": "Old map of the region with every family place numbered",
+   "caption": "Survey map, about 1880.",
+   "source": "Fictional placeholder"
+  },
+  "bbox": [
+   15.3,
+   49.5,
+   15.8,
+   49.75
+  ],
+  "width": 1600,
+  "height": 1100,
+  "scale_km": 5,
+  "branches": [
+   {
+    "key": "Mother's side (fictional)",
+    "name": "Mother's side"
+   },
+   {
+    "key": "Father's side (fictional)",
+    "name": "Father's side"
+   }
+  ]
+ },
+ "album": {
+  "nav": "Album",
+  "label": "Album",
+  "title": "Family album (fictional)",
+  "intro": "Real photos whole, by decade. Click for the full size.",
+  "photos": [
+   {
+    "src": "placeholder:Wedding photo 1895",
+    "alt": "Wedding couple in front of a painted backdrop",
+    "caption": "Wedding, 1895.",
+    "source": "Family photo (fictional placeholder)",
+    "year": 1895
+   },
+   {
+    "src": "placeholder:School class 1902",
+    "alt": "A school class with the teacher",
+    "caption": "The village school, 1902.",
+    "source": "Family photo (fictional placeholder)",
+    "year": 1902
+   },
+   {
+    "src": "placeholder:Garden 1934",
+    "alt": "An old woman in a garden",
+    "caption": "In the garden, 1934.",
+    "source": "Family photo (fictional placeholder)",
+    "year": 1934
+   }
+  ]
  }
 }

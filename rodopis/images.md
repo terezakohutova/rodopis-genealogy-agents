@@ -22,6 +22,8 @@ A scene that works has two layers: a **painted background** in one fixed style, 
 5. **Group photos can be taken apart** into single figures (faces 1:1) and placed in livelier scenes, for example children playing with toys of the period. Only for people who cannot be living today; a child who may be living keeps only the name and an unedited childhood photo.
 6. **Details around the scene:** cut small things from the person's photos (flowers from a bouquet, a hat, a badge, a tool, a letter) and scatter them around the scene and over section edges with a soft shadow; it gives the page depth.
 
+**Or one painting with the likeness.** For the header and the main scenes the original site moved from a cutout pasted on a painting to a single painting in the site style with the person's likeness (face after the real photo, as in [image-prompt-examples.md](image-prompt-examples.md), example 1). It looks like one picture, not a collage. The real photos then go whole into the album or a frame. Both ways are allowed; never mix both on one scene.
+
 **What fails:** one photoreal generated image with person and background in a single picture. The background comes out vague (a blurry street that is nowhere), the style does not match the rest, the figure sits oddly and loses a piece. Redo such scenes in two layers.
 
 ## Captions say what is real

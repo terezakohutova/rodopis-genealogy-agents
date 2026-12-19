@@ -52,7 +52,14 @@ ALLOWED = {
     'p': {'class'}, 'div': {'class', 'aria-hidden'}, 'span': {'class'}, 'h1': set(), 'h2': set(), 'h3': set(),
     'ol': {'class'}, 'ul': {'class'}, 'li': {'class', 'data-deceased'}, 'strong': set(), 'br': set(),
     'blockquote': set(), 'footer': set(),
+    # inline SVG of old maps (build.old_map): no script, no style, no foreign references
+    'svg': {'class', 'viewbox', 'role', 'aria-label'}, 'image': {'href', 'x', 'y', 'width', 'height'},
+    'rect': {'class', 'x', 'y', 'width', 'height'}, 'path': {'class', 'd'}, 'g': {'class'},
+    'circle': {'class', 'cx', 'cy', 'r'}, 'text': {'class', 'x', 'y'},
 }
+# Files a page may show more than once (generic silhouettes in a tree or a family list).
+DEFAULT_REPEATABLE = ['img/sil-%s.png' % k for k in ('man', 'woman', 'child', 'girl', 'baby')]
+SAFE_SCHEMES = ('http:', 'https:', 'mailto:')
 VOID = {'img', 'meta', 'link', 'br', 'input', 'source', 'hr', 'wbr', 'area', 'base', 'col', 'embed', 'track', 'param'}
 BLOCK = {'p', 'div', 'li', 'ul', 'ol', 'h1', 'h2', 'h3', 'section', 'figure', 'figcaption', 'br', 'blockquote',
          'footer', 'nav', 'main', 'small', 'title', 'body', 'head', 'html'}
@@ -60,7 +67,8 @@ REF_ATTRS = ('src', 'href', 'poster', 'data', 'srcset', 'xlink:href', 'backgroun
 NUMBER_WORDS = re.compile(r'\b(eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\b')
 MONTHS = re.compile(r'\b(january|february|march|april|may|june|july|august|september|october|november|december|'
                     r'leden|únor|březen|duben|květen|červen|červenec|srpen|září|říjen|listopad|prosinec)\b')
-DEATH_MARK = re.compile(r'†|\+\s*\d|(^|\s)d\.\s*\d|-\s*(\?|(c|ca|about|abt|circa)\.?\s*)?\d|-\s*\?')
+DEATH_MARK = re.compile(r'†|\+\s*\d|(^|\s)d\.\s*\d|-\s*\?|'
+                        r'-\s*((c|ca|about|abt|circa)\.?\s*)?(\d{1,2}\.\s*\d{1,2}\.\s*)?\d{3,4}(?![\d-])')
 ALIVE_WORDS = re.compile(r'\b(still alive|still living|is alive|is living|lives in|lives at|living in|living at)\b')
 WORD = re.compile(r"[^\W\d_][\w'-]*")
 
@@ -180,6 +188,12 @@ class Scan(HTMLParser):
         if tag == 'small' and 'src' in cls:
             self.in_src += 1
             self.src_text = ''
+        if tag == 'svg':
+            img = {'src': '(inline map)', 'alt': a.get('aria-label', '').strip(), 'cls': cls, 'figure': self.fig,
+                   'section': self.section, 'zoom': None}
+            self.images.append(img)
+            if self.fig is not None:
+                self.fig['imgs'] += 1
         if tag == 'img':
             zoom = next((h for t, _, h in reversed(self.stack) if t == 'a'), None)
             img = {'src': a.get('src', ''), 'alt': a.get('alt', '').strip(), 'cls': cls, 'figure': self.fig,
@@ -189,6 +203,15 @@ class Scan(HTMLParser):
                 self.fig['imgs'] += 1
             if self.section is not None:
                 self.section['imgs'].append(img)
+
+    def handle_comment(self, data):
+        self.violations.append('HTML comment: the builder never writes one (hidden text)')
+
+    def unknown_decl(self, data):
+        self.violations.append('CDATA or declaration: the builder never writes one (hidden text)')
+
+    def handle_pi(self, data):
+        self.violations.append('processing instruction: the builder never writes one')
 
     def handle_startendtag(self, tag, attrs):
         self.handle_starttag(tag, attrs)
@@ -297,8 +320,27 @@ def check_people(s):
     return sorted(set(fails), key=fails.index)
 
 
+def css_urls(out, key):
+    """Local files a stylesheet loads through url() (fonts), as site paths."""
+    with open(os.path.join(out, *key.split('/')), encoding='utf-8', errors='replace') as f:
+        text = f.read()
+    found = set()
+    for ref in re.findall(r'url\(\s*["\']?([^"\')]+)', text):
+        k = ref_key(ref, posixpath.dirname(key) or '.')
+        if k:
+            found.add(k)
+    return found
+
+
 def check_assets(out, keys, cfg):
     fails, hashes = [], {}
+    keys = set(keys)
+    for key in list(keys):
+        if key.lower().endswith('.css') and os.path.isfile(os.path.join(out, *key.split('/'))):
+            for k in css_urls(out, key):
+                if not os.path.isfile(os.path.join(out, *k.split('/'))):
+                    fails.append('stylesheet %s loads a missing file %s' % (key, k))
+                keys.add(k)
     for key in sorted(keys):
         path = os.path.join(out, *key.split('/'))
         if not os.path.isfile(path):
@@ -309,6 +351,8 @@ def check_assets(out, keys, cfg):
                 text = f.read()
             if dash_in(text):
                 fails.append('asset %s contains a dash U+%04X' % (key, ord(dash_in(text))))
+            if key.lower().endswith('.svg') and re.search(r'<\s*(script|foreignobject|iframe|object|embed)\b|\son\w+\s*=|javascript:', text, re.I):
+                fails.append('asset %s is an SVG with script or embedded content' % key)
             visible = re.sub(r'<[^>]+>', ' ', text) if key.lower().endswith('.svg') else text
             for ph in banned_in(visible, cfg):
                 fails.append('asset %s contains the banned phrase "%s"' % (key, ph))
@@ -324,6 +368,10 @@ def common_checks(raw, s, out, page_dir, cfg):
         fails.append('banned phrase: "%s"' % ph)
     keys = set()
     for ref, tag, attr, _ in s.refs:
+        if tag == 'a' and attr == 'href' and is_external(ref) and not html.unescape(ref).strip().lower().startswith(SAFE_SCHEMES) \
+                and not html.unescape(ref).strip().startswith('//'):
+            fails.append('link with a script or unknown scheme: %s' % ref[:60])
+            continue
         if is_external(ref) and not (tag == 'a' and attr == 'href'):
             fails.append('external reference <%s %s="%s">: pages use local files only' % (tag, attr, ref[:60]))
             continue
@@ -338,13 +386,8 @@ def common_checks(raw, s, out, page_dir, cfg):
     return fails + asset_fails, hashes
 
 
-def check_page(path, out, cfg, entry, index_links):
-    fails, warns = [], []
-    raw, s = scan(path)
-    page_dir = posixpath.dirname(os.path.relpath(path, out).replace(os.sep, '/')) or '.'
-    more, hashes = common_checks(raw, s, out, page_dir, cfg)
-    fails += more
-
+def check_figures(s, out, page_dir, cfg):
+    fails = []
     for img in s.images:
         if letters(img['alt']) < 3:
             fails.append('image without a real alt text: %s' % img['src'])
@@ -367,7 +410,20 @@ def check_page(path, out, cfg, entry, index_links):
             owners.setdefault(key.casefold(), set()).add(elem)
     for key, who in sorted(owners.items()):
         if len(who) > 1:
+            if any(key.startswith(r.casefold()) for r in DEFAULT_REPEATABLE + cfg.get('repeatable', [])):
+                continue
             fails.append('image used %dx on the page: %s' % (len(who), key))
+    return fails
+
+
+def check_page(path, out, cfg, entry, index_links):
+    fails, warns = [], []
+    raw, s = scan(path)
+    page_dir = posixpath.dirname(os.path.relpath(path, out).replace(os.sep, '/')) or '.'
+    more, hashes = common_checks(raw, s, out, page_dir, cfg)
+    fails += more
+
+    fails += check_figures(s, out, page_dir, cfg)
 
     hero = [x for x in s.sections if 'hero' in x['classes']]
     if not hero:
@@ -399,10 +455,10 @@ def check_page(path, out, cfg, entry, index_links):
         fails.append('no "people around" section')
     fails += check_people(s)
     for w in (entry or {}).get('living', []):
-        extra = set(w) - LIVING_KEYS
+        extra = set(w.get('keys', w)) - LIVING_KEYS
         if extra:
-            warns.append('living person "%s" has more fields in the data than are shown (not built): %s'
-                         % (w.get('name', '?'), ', '.join(sorted(extra))))
+            warns.append('a living person has more fields in the data than are shown (not built): %s'
+                         % ', '.join(sorted(extra)))
     name = os.path.relpath(path, out).replace(os.sep, '/')
     if posixpath.basename(name).startswith('_preview-'):
         if name in index_links:
@@ -441,6 +497,8 @@ def main(argv):
 
     lines, report = [], {}
     idx_fails, idx_hashes = common_checks(idx_raw, idx, out, '.', cfg)
+    idx_fails += check_figures(idx, out, '.', cfg) + check_people(idx)
+    overview = manifest.get('overview', [])
     for key in sorted(index_links):
         if posixpath.basename(key).startswith('_preview-'):
             idx_fails.append('links a preview page: %s' % key)
@@ -457,6 +515,13 @@ def main(argv):
         hashes, digest = {}, None
         if not os.path.isfile(path):
             fails, warns = ['file missing'], []
+        elif page in overview:
+            raw, sc = scan(path)
+            fails, hashes = common_checks(raw, sc, out, '.', cfg)
+            fails += check_figures(sc, out, '.', cfg) + check_people(sc)
+            if page not in index_links:
+                fails.append('overview page is not linked from index.html')
+            fails, warns, digest = list(dict.fromkeys(fails)), [], sha256(path)
         elif page not in entries:
             fails, warns = ['page not built from data (not in _gate/pages.json)'], []
         else:

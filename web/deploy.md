@@ -21,6 +21,14 @@ python web/builder/deploy_surgical.py --live genealogy/web/_live-0007 --built ge
 
 It refuses when a changed path is absolute or leaves the built folder; when a changed page (`.html`, `.htm`, `.xhtml`, any case) is a `_preview-` page, did not pass `gate.py`, or changed after the gate ran (the gate report holds a sha256 of every page and of every file it uses, so resetting a file's time does not help); when an asset is not used by a page that passed the gate, or changed after it; when a file type is not a known web asset; when a changed image would overwrite a live file of the same name with other content (a changed image needs a new name, caches keep the old one; the builder names the stylesheet by its content hash for the same reason); when a changed page refers to a file that is neither live nor in the change list; when a changed page is not linked from the index the deploy folder will have; and when a new `index.html` would drop links to pages the live index has (another session's pages), unless you pass `--allow-unlink` on purpose. It copies the live state without `_gate/`, `_preview-` pages and manifests (host files such as `_headers` and `_redirects` stay, with a warning that the gate does not check them), assembles everything in a new temporary folder next to the target and renames it only at the end; on failure it removes only that temporary folder. It never touches the live copy or the built folder, never overwrites a manifest, and prints the deploy command for the user instead of calling a hosting tool.
 
+**The very first deploy** has no live state yet: use an empty folder as `--live` and list every file of the gated build except the gate's own files:
+
+```
+mkdir -p genealogy/web/_live-0000
+cd genealogy/web/out && FILES=$(find . -type f ! -path './_gate/*' ! -name '_preview-*' ! -name '*.manifest.json' | sed 's#^\./##') && cd -
+python web/builder/deploy_surgical.py --live genealogy/web/_live-0000 --built genealogy/web/out --to genealogy/web/_deploy-0001 --changed $FILES
+```
+
 **Did someone deploy while you worked?** At the start of your session take a snapshot of the live copy, and pass it when you deploy: the script refuses to replace a live file that changed since then.
 
 ```
@@ -64,3 +72,14 @@ The lock folder holds `who.txt` with the process id and the start time. A lock w
    It must print `401`. Anything else means the site is open to everyone or down. Say so as the first line of your report and **stop all further deploys** until the user has fixed it.
 2. Open each changed page and check it by its new file names (not only the 401): the new images are there, the page is linked from the index and the tree.
 3. The deploy folder is the new live copy for the next surgical deploy.
+
+## Password on Netlify
+
+The whole site sits behind HTTP Basic Auth done by a Netlify Edge Function: [hosting/netlify/edge-functions/site-auth.ts](hosting/netlify/edge-functions/site-auth.ts). The browser asks for a name and a password once; every path is guarded, including images.
+
+1. Put [hosting/netlify.toml](hosting/netlify.toml) and the `netlify/` folder next to your deploy folder `_deploy/`.
+2. In Netlify, site settings, environment variables: `SITE_USER` and `SITE_PASSWORD` (scope at least Functions). They are never in a file or the repo. Without them the site answers 503 to everyone (fail closed).
+3. Copy `hosting/static/_headers` and `robots.txt` into `_deploy/` with every deploy: no indexing, security headers, scripts and styles only from the site itself (that is why fonts and any map library are hosted with the site, not from a CDN).
+4. Deploy (the Netlify CLI or the web interface), then check without the password that it prints `401` (above, "After every deploy").
+
+Every production deploy uses Netlify build credits; a site deployed many times a day needs a paid plan, a family site deployed a few times a week usually does not. Check the current plans on netlify.com.

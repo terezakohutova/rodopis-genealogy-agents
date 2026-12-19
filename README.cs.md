@@ -32,7 +32,9 @@ V [rodopis.config.md](rodopis.config.md) nastavíte `backend`:
 Když je osoba hotová, `rod-web` z jejího výzkumu postaví jednu ilustrovanou stránku: úvodní scénu se skutečným podpisem, mapu stěhování, domy dřív a dnes, kapitoly se scénou, výřezy dokladů u každého tvrzení a lidi kolem s kolečky. Fakta jen z podkladů osoby, o žijících nic víc než jméno a vztah dítěte.
 
 - [web/README.md](web/README.md): rytmus stránky, 13 modulů, pravidla designu a obsahu, licence pro veřejný web.
-- [web/builder/](web/builder/): statický builder jen ze standardní knihovny Pythonu, JSON na osobu dovnitř, HTML ven (s vymyšleným příkladem).
+- [web/builder/](web/builder/): statický builder jen ze standardní knihovny Pythonu, JSON na osobu dovnitř, HTML ven (s vymyšleným příkladem). Staví i strom na úvodní stránce, stránku míst na staré mapě a album, ve vzhledu původního rodinného webu (písma a siluety přibalené v [web/assets/](web/assets/)); strom z GEDCOMu udělá [web/builder/gedcom_tree.py](web/builder/gedcom_tree.py).
+- [web/hosting/](web/hosting/): celý web pod heslem na Netlify (edge funkce, hlavičky).
+- [docs/QUICKSTART-5-days.md](docs/QUICKSTART-5-days.md): web s rodokmenem za pět dní; odpovědi na otázky prvního uživatele v [docs/FAQ-od-martina.md](docs/FAQ-od-martina.md).
 - [web/quality-gate.md](web/quality-gate.md): 11 bodů povinného minima vedle vámi zvolené vzorové stránky; bránu pouští čerstvý běh, který stránku nestavěl, mechanickou část hlídá `gate.py`.
 - [web/deploy.md](web/deploy.md): chirurgický deploy z kopie živého webu, zámek buildu a kontrola, že web bez hesla vrací 401.
 
@@ -40,12 +42,17 @@ Když je osoba hotová, `rod-web` z jejího výzkumu postaví jednu ilustrovanou
 
 - [rodopis/portraits.md](rodopis/portraits.md): portrétní kolečko, které uzavírá hotového předka (barevná rekonstrukce ze skutečné fotky, silueta jen bez ní, jednotný rámeček, prompty), dokončení a kontrola skriptem [rodopis/tools/badge.py](rodopis/tools/badge.py).
 - [rodopis/images.md](rodopis/images.md): ilustrace pro web nebo knihu ve dvou vrstvách (malované pozadí v jednom stylu a vepředu skutečný výstřižek nebo rekonstrukce v doložené roli), popisky co je skutečné a co generované, licence, nikdy obrázky žijících.
+- [rodopis/chatgpt-in-chrome.md](rodopis/chatgpt-in-chrome.md) a [rodopis/image-prompt-examples.md](rodopis/image-prompt-examples.md): jak Claude dělá obrázky v ChatGPT ve vašem Chromu a zadání, která fungovala (malba s podobou, pozadí, arch předmětů na zelené, věrné obarvení, silueta).
+- [rodopis/sources-postcards-museums-trades.md](rodopis/sources-postcards-museums-trades.md): pohlednice malých vsí, staré mapy, muzejní předměty, zdroje k povoláním.
 
 ## Dlouhý provoz
 
 Skutečný strom běží v několika souběžných session Claude Code (zápis do stromu, web, kolečka), každá jediným zapisovatelem svého zdroje a každá na konci napíše prompt pro nástupce: [rodopis/tab-loop.md](rodopis/tab-loop.md).
 
 ## Instalace
+
+Hooky, které klíčová pravidla hlídají kódem (jen složka projektu, žádné dlouhé pomlčky, jeden screenshot na stránku, deploy a push jen na vaši značku, dopisy jen archivům ze seznamu, konec session jen se zápisem do logu), ukázkový `.claude/settings.json` a otevírání tabů: [rodopis/setup.md](rodopis/setup.md).
+
 
 ```
 git clone https://github.com/terezakohutova/rodopis-genealogy-agents

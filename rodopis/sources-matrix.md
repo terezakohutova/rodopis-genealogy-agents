@@ -4,6 +4,8 @@ What to try for each person, by place, period and record type. The goal is not t
 
 Coverage is strongest for Bohemia, Moravia, Slovakia, Upper Hungary and Austria. For other countries, use the structure (sections 2 and 3) and swap in local sources.
 
+Portal by portal notes (what works, what blocks the researcher): [portal-notes.md](portal-notes.md).
+
 ## 1. Sources by type
 
 Without a browser (WebSearch / WebFetch) more works than one would expect: full-text newspapers and indexed databases can be searched from name + year + region, even without knowing the exact place.

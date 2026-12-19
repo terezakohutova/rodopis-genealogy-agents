@@ -81,10 +81,14 @@ python web/builder/gate.py out/
 
 - [rodopis/portraits.md](rodopis/portraits.md): the portrait badge that closes a finished ancestor. A colour reconstruction from any real photo, a silhouette only without one (sex from the card's links), one uniform frame everywhere, prompt templates for a browser image tool. [rodopis/tools/badge.py](rodopis/tools/badge.py) finishes and checks the badge (`--check`, `--rering` when the tool drew the ring too small).
 - [rodopis/images.md](rodopis/images.md): illustrations for the web or a book. Two layers: a painted background in one brand style and a real cutout or a face-faithful reconstruction in a documented role in front. Captions say what is real and what is generated; real signatures and handwriting; licence rules for public use; never images of living people.
+- [rodopis/chatgpt-in-chrome.md](rodopis/chatgpt-in-chrome.md): how Claude makes the images in ChatGPT in your own Chrome: one chat per image, limits, downloads, checking a face against the photo, what goes wrong.
+- [rodopis/image-prompt-examples.md](rodopis/image-prompt-examples.md): prompts that worked: header painting with the likeness, painted background, object sheet on green ([rodopis/tools/green_key.py](rodopis/tools/green_key.py) cuts it), faithful colouring, silhouette badge.
+- [rodopis/sources-postcards-museums-trades.md](rodopis/sources-postcards-museums-trades.md): period postcards of small villages, old maps, museum objects, and where to look for gendarmes, legionnaires, policemen, farmers, innkeepers, brickworkers and shepherds.
+- [docs/QUICKSTART-5-days.md](docs/QUICKSTART-5-days.md): a password-protected family site with tree, map and life stories in five days. Questions a first user asked, answered: [docs/FAQ-od-martina.md](docs/FAQ-od-martina.md) (Czech).
 
 ## Running it for months
 
-A real tree runs as several long Claude Code sessions in parallel (tree entry, web, portraits), each the only writer of its resource, each ending with a prompt for its successor. [rodopis/tab-loop.md](rodopis/tab-loop.md) describes the loop with a template.
+A real tree runs as several long Claude Code sessions in parallel (tree entry, web, portraits), each the only writer of its resource, each ending with a prompt for its successor. [rodopis/tab-loop.md](rodopis/tab-loop.md) describes the loop with a template. Hooks that enforce the key rules in code (scope, no dashes, one screenshot per page, deploy and push only on your marker, letters only to your list of archives, no session end without a log entry), an example `.claude/settings.json` and a tab opener: [rodopis/setup.md](rodopis/setup.md).
 
 ## Install
 
