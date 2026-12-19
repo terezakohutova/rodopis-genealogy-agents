@@ -15,132 +15,508 @@
   "Taught three generations of the same farm families"
  ],
  "hero": {
-  "background": {"src": "placeholder:Painted background: village school at dawn", "alt": "Painted village schoolhouse at dawn", "caption": "Illustration of the schoolhouse in the site style", "source": "Illustration made for this page"},
-  "figures": [{"src": "placeholder:Anna, coloured cutout from the 1905 class photo", "alt": "Anna Novakova standing, coloured cutout", "caption": "Coloured cutout from the class photo of 1905", "source": "Family album, class photo 1905"}],
-  "signature": {"src": "placeholder:Signature of Anna Horakova, marriage 1895", "alt": "Signature of Anna Horakova", "caption": "Her own signature in the marriage register, 1895", "source": "Parish register Vrbna Lhota, marriages 1895, folio 12"}
+  "background": {
+   "src": "placeholder:Painted background: village school at dawn",
+   "alt": "Painted village schoolhouse at dawn",
+   "caption": "Illustration of the schoolhouse in the site style",
+   "source": "Illustration made for this page"
+  },
+  "figures": [
+   {
+    "src": "placeholder:Anna, coloured cutout from the 1905 class photo",
+    "alt": "Anna Novakova standing, coloured cutout",
+    "caption": "Coloured cutout from the class photo of 1905",
+    "source": "Family album, class photo 1905"
+   }
+  ],
+  "signature": {
+   "src": "placeholder:Signature of Anna Horakova, marriage 1895",
+   "alt": "Signature of Anna Horakova",
+   "caption": "Her own signature in the marriage register, 1895",
+   "source": "Parish register Vrbna Lhota, marriages 1895, folio 12"
+  }
  },
  "map": {
   "title": "Three places, one road",
-  "image": {"src": "img/route-map.svg", "alt": "Drawn map of the three places of her life", "caption": "The road from Vrbna Lhota to Kamenice and Horni Brod", "source": "Drawn for this page"},
+  "image": {
+   "src": "img/route-map.svg",
+   "alt": "Drawn map of the three places of her life",
+   "caption": "The road from Vrbna Lhota to Kamenice and Horni Brod",
+   "source": "Drawn for this page"
+  },
   "places": [
-   {"name": "Vrbná Lhota", "years": "1871-1887, 1891-1939", "text": "Born in house no. 14; came back as the teacher.", "then": {"src": "placeholder:Postcard of Vrbna Lhota, about 1900", "alt": "Village green with the church", "caption": "Postcard of the village green, about 1900", "source": "Postcard, private collection"}, "now": {"src": "placeholder:Vrbna Lhota today", "alt": "The village green today", "caption": "The green today", "source": "Own photo of the researcher"}},
-   {"name": "Kamenice nad Lesy", "years": "1887-1891", "text": "Teacher training college.", "then": {"src": "placeholder:Teacher training college, about 1890", "alt": "Front of the teacher training college", "caption": "The college building, about 1890", "source": "Postcard, public domain"}},
-   {"name": "Horní Brod", "years": "1931-1939", "text": "Summers at her daughter's house after retiring.", "then": {"src": "placeholder:Horni Brod market square, 1930", "alt": "Market square with a fountain", "caption": "Market square, 1930", "source": "Postcard, public domain"}}
-  ]
+   {
+    "name": "Vrbná Lhota",
+    "years": "1871-1887, 1891-1939",
+    "text": "Born in house no. 14; came back as the teacher.",
+    "then": {
+     "src": "placeholder:Postcard of Vrbna Lhota, about 1900",
+     "alt": "Village green with the church",
+     "caption": "Postcard of the village green, about 1900",
+     "source": "Postcard, private collection"
+    },
+    "now": {
+     "src": "placeholder:Vrbna Lhota today",
+     "alt": "The village green today",
+     "caption": "The green today",
+     "source": "Own photo of the researcher"
+    },
+    "lat": 49.612,
+    "lon": 15.402,
+    "note": "house no. 14"
+   },
+   {
+    "name": "Kamenice nad Lesy",
+    "years": "1887-1891",
+    "text": "Teacher training college.",
+    "then": {
+     "src": "placeholder:Teacher training college, about 1890",
+     "alt": "Front of the teacher training college",
+     "caption": "The college building, about 1890",
+     "source": "Postcard, public domain"
+    },
+    "lat": 49.668,
+    "lon": 15.536,
+    "note": "college"
+   },
+   {
+    "name": "Horní Brod",
+    "years": "1931-1939",
+    "text": "Summers at her daughter's house after retiring.",
+    "then": {
+     "src": "placeholder:Horni Brod market square, 1930",
+     "alt": "Market square with a fountain",
+     "caption": "Market square, 1930",
+     "source": "Postcard, public domain"
+    },
+    "lat": 49.571,
+    "lon": 15.689,
+    "note": "daughter's house"
+   }
+  ],
+  "old_map": {
+   "image": {
+    "src": "placeholder:Old map sheet (fictional region)",
+    "alt": "Old map with the three places of her life numbered in order",
+    "caption": "Survey map sheet, about 1880, with her three places. Points from today's addresses; the line is the order, not the road.",
+    "source": "Fictional placeholder; in real use e.g. a public domain military survey sheet"
+   },
+   "bbox": [
+    15.3,
+    49.5,
+    15.8,
+    49.75
+   ],
+   "width": 1600,
+   "height": 1100,
+   "scale_km": 5
+  }
  },
  "addresses": [
-  {"address": "Vrbná Lhota no. 14", "years": "1871-1887", "text": "Her parents' cottage at the edge of the village.", "then": {"src": "placeholder:Cottage no. 14 on the cadastral map of 1878", "alt": "Cottage no. 14 marked on an old cadastral sheet", "caption": "The cottage on the cadastral sheet of 1878", "source": "Cadastral map 1878, sheet 3"}},
-  {"address": "Vrbná Lhota no. 1, the school", "years": "1891-1931", "text": "The teacher's flat above the classroom.", "then": {"src": "placeholder:School building, 1910", "alt": "Two storey school building with pupils outside", "caption": "The school in 1910", "source": "School chronicle, photo page 1910"}, "now": {"src": "placeholder:School building today", "alt": "The same building today", "caption": "Today a community house", "source": "Own photo of the researcher"}}
+  {
+   "address": "Vrbná Lhota no. 14",
+   "years": "1871-1887",
+   "text": "Her parents' cottage at the edge of the village.",
+   "then": {
+    "src": "placeholder:Cottage no. 14 on the cadastral map of 1878",
+    "alt": "Cottage no. 14 marked on an old cadastral sheet",
+    "caption": "The cottage on the cadastral sheet of 1878",
+    "source": "Cadastral map 1878, sheet 3"
+   }
+  },
+  {
+   "address": "Vrbná Lhota no. 1, the school",
+   "years": "1891-1931",
+   "text": "The teacher's flat above the classroom.",
+   "then": {
+    "src": "placeholder:School building, 1910",
+    "alt": "Two storey school building with pupils outside",
+    "caption": "The school in 1910",
+    "source": "School chronicle, photo page 1910"
+   },
+   "now": {
+    "src": "placeholder:School building today",
+    "alt": "The same building today",
+    "caption": "Today a community house",
+    "source": "Own photo of the researcher"
+   }
+  }
  ],
  "chapters": [
   {
    "title": "A cottage at the edge of the village",
    "years": "1871-1887",
    "place": "Vrbná Lhota no. 14",
-   "header": {"src": "placeholder:Chapter 1 background: fields behind the cottage", "alt": "Fields behind the cottage", "caption": "Fields behind no. 14, postcard about 1900", "source": "Postcard, private collection"},
+   "header": {
+    "src": "placeholder:Chapter 1 background: fields behind the cottage",
+    "alt": "Fields behind the cottage",
+    "caption": "Fields behind no. 14, postcard about 1900",
+    "source": "Postcard, private collection"
+   },
    "scene": {
-    "background": {"src": "placeholder:Painted background: village lane in winter", "alt": "Painted village lane in winter", "caption": "Illustration of the lane", "source": "Illustration made for this page"},
-    "figures": [{"src": "placeholder:Anna as a girl, reconstruction from the 1880 photo", "alt": "Anna as a girl with a slate", "caption": "Reconstruction from the photo of 1880, face as in the photo", "source": "Family album, photo 1880"}],
+    "background": {
+     "src": "placeholder:Painted background: village lane in winter",
+     "alt": "Painted village lane in winter",
+     "caption": "Illustration of the lane",
+     "source": "Illustration made for this page"
+    },
+    "figures": [
+     {
+      "src": "placeholder:Anna as a girl, reconstruction from the 1880 photo",
+      "alt": "Anna as a girl with a slate",
+      "caption": "Reconstruction from the photo of 1880, face as in the photo",
+      "source": "Family album, photo 1880"
+     }
+    ],
     "card_title": "The first in the family to read aloud",
-    "card": ["Her father carted timber, her mother spun flax. Anna read the calendar to both of them in the evenings."]
+    "card": [
+     "Her father carted timber, her mother spun flax. Anna read the calendar to both of them in the evenings."
+    ]
    },
    "story": [
-    {"text": "Anna was born on 3 March 1871 in house no. 14 and baptised the next day.", "docs": [
-     {"src": "placeholder:Baptism entry 1871, whole entry", "alt": "Baptism entry of Anna Horakova", "caption": "Baptism, 4 March 1871", "source": "Parish register Vrbna Lhota, births 1871, folio 7"}]},
-    {"text": "In the census of 1880 the family of five shared one room and a stable.", "docs": [
-     {"src": "placeholder:Census sheet 1880, house 14", "alt": "Census sheet of house 14", "caption": "Census 1880, house 14", "source": "Census 1880, Vrbna Lhota, sheet 14"}]},
-    {"text": "Her school report of 1884 shows the best mark in every subject.", "docs": [
-     {"src": "placeholder:School report 1884", "alt": "School report with marks", "caption": "School report, 1884", "source": "Family papers"}]}
+    {
+     "text": "Anna was born on 3 March 1871 in house no. 14 and baptised the next day.",
+     "docs": [
+      {
+       "src": "placeholder:Baptism entry 1871, whole entry",
+       "alt": "Baptism entry of Anna Horakova",
+       "caption": "Baptism, 4 March 1871",
+       "source": "Parish register Vrbna Lhota, births 1871, folio 7"
+      }
+     ]
+    },
+    {
+     "text": "In the census of 1880 the family of five shared one room and a stable.",
+     "docs": [
+      {
+       "src": "placeholder:Census sheet 1880, house 14",
+       "alt": "Census sheet of house 14",
+       "caption": "Census 1880, house 14",
+       "source": "Census 1880, Vrbna Lhota, sheet 14"
+      }
+     ]
+    },
+    {
+     "text": "Her school report of 1884 shows the best mark in every subject.",
+     "docs": [
+      {
+       "src": "placeholder:School report 1884",
+       "alt": "School report with marks",
+       "caption": "School report, 1884",
+       "source": "Family papers"
+      }
+     ]
+    }
    ]
   },
   {
    "title": "Four years of training",
    "years": "1887-1891",
    "place": "Kamenice nad Lesy, the college",
-   "header": {"src": "placeholder:Chapter 2 background: college courtyard", "alt": "College courtyard", "caption": "College courtyard, postcard 1895", "source": "Postcard, public domain"},
-   "scene": {
-    "background": {"src": "placeholder:Painted background: lecture hall with tall windows", "alt": "Painted lecture hall", "caption": "Illustration of a lecture hall", "source": "Illustration made for this page"},
-    "figures": [{"src": "placeholder:Anna at nineteen, cutout from the graduation photo", "alt": "Anna at nineteen holding books", "caption": "Coloured cutout from the graduation photo, 1891", "source": "College yearbook 1891"}],
-    "card_title": "A scholarship for a carter's daughter",
-    "card": ["The parish priest wrote the recommendation. The district paid her board."]
+   "header": {
+    "src": "placeholder:Chapter 2 background: college courtyard",
+    "alt": "College courtyard",
+    "caption": "College courtyard, postcard 1895",
+    "source": "Postcard, public domain"
    },
-   "series": {"title": "The college yearbook, 1891", "images": [
-    {"src": "placeholder:Yearbook cover 1891", "alt": "Yearbook cover", "caption": "Cover", "source": "College yearbook 1891"},
-    {"src": "placeholder:Yearbook class page 1891", "alt": "Class page with names", "caption": "Her class", "source": "College yearbook 1891, page 14"},
-    {"src": "placeholder:Yearbook prize list 1891", "alt": "Prize list", "caption": "Prize for handwriting", "source": "College yearbook 1891, page 30"}
-   ]},
+   "scene": {
+    "background": {
+     "src": "placeholder:Painted background: lecture hall with tall windows",
+     "alt": "Painted lecture hall",
+     "caption": "Illustration of a lecture hall",
+     "source": "Illustration made for this page"
+    },
+    "figures": [
+     {
+      "src": "placeholder:Anna at nineteen, cutout from the graduation photo",
+      "alt": "Anna at nineteen holding books",
+      "caption": "Coloured cutout from the graduation photo, 1891",
+      "source": "College yearbook 1891"
+     }
+    ],
+    "card_title": "A scholarship for a carter's daughter",
+    "card": [
+     "The parish priest wrote the recommendation. The district paid her board."
+    ]
+   },
+   "series": {
+    "title": "The college yearbook, 1891",
+    "images": [
+     {
+      "src": "placeholder:Yearbook cover 1891",
+      "alt": "Yearbook cover",
+      "caption": "Cover",
+      "source": "College yearbook 1891"
+     },
+     {
+      "src": "placeholder:Yearbook class page 1891",
+      "alt": "Class page with names",
+      "caption": "Her class",
+      "source": "College yearbook 1891, page 14"
+     },
+     {
+      "src": "placeholder:Yearbook prize list 1891",
+      "alt": "Prize list",
+      "caption": "Prize for handwriting",
+      "source": "College yearbook 1891, page 30"
+     }
+    ]
+   },
    "story": [
-    {"text": "She entered the college in autumn 1887 on a district scholarship.", "docs": [
-     {"src": "placeholder:Scholarship decision 1887", "alt": "District scholarship decision", "caption": "Scholarship decision, 1887", "source": "District archive, school board files 1887"}]},
-    {"text": "She passed the teaching examination with distinction in June 1891.", "docs": [
-     {"src": "placeholder:Teaching certificate 1891", "alt": "Teaching certificate", "caption": "Certificate, 1891", "source": "Family papers"},
-     {"src": "placeholder:Newspaper list of graduates 1891", "alt": "Newspaper column with graduates", "caption": "List of graduates in the regional paper", "source": "Regional weekly, 20 June 1891, page 3"}]}
+    {
+     "text": "She entered the college in autumn 1887 on a district scholarship.",
+     "docs": [
+      {
+       "src": "placeholder:Scholarship decision 1887",
+       "alt": "District scholarship decision",
+       "caption": "Scholarship decision, 1887",
+       "source": "District archive, school board files 1887"
+      }
+     ]
+    },
+    {
+     "text": "She passed the teaching examination with distinction in June 1891.",
+     "docs": [
+      {
+       "src": "placeholder:Teaching certificate 1891",
+       "alt": "Teaching certificate",
+       "caption": "Certificate, 1891",
+       "source": "Family papers"
+      },
+      {
+       "src": "placeholder:Newspaper list of graduates 1891",
+       "alt": "Newspaper column with graduates",
+       "caption": "List of graduates in the regional paper",
+       "source": "Regional weekly, 20 June 1891, page 3"
+      }
+     ]
+    }
    ]
   },
   {
    "title": "The classroom above the green",
    "years": "1891-1914",
    "place": "Vrbná Lhota no. 1, the school",
-   "header": {"src": "placeholder:Chapter 3 background: school and green 1905", "alt": "School beside the green", "caption": "School and green, postcard 1905", "source": "Postcard, private collection"},
+   "header": {
+    "src": "placeholder:Chapter 3 background: school and green 1905",
+    "alt": "School beside the green",
+    "caption": "School and green, postcard 1905",
+    "source": "Postcard, private collection"
+   },
    "scene": {
-    "background": {"src": "placeholder:Painted background: classroom with benches and stove", "alt": "Painted classroom", "caption": "Illustration of the classroom", "source": "Illustration made for this page"},
+    "background": {
+     "src": "placeholder:Painted background: classroom with benches and stove",
+     "alt": "Painted classroom",
+     "caption": "Illustration of the classroom",
+     "source": "Illustration made for this page"
+    },
     "figures": [
-     {"src": "placeholder:Anna at the blackboard, reconstruction", "alt": "Anna at the blackboard", "caption": "Reconstruction from the class photo of 1905", "source": "Family album, class photo 1905"},
-     {"src": "placeholder:Josef Novak at the workbench, cutout", "alt": "Josef Novak with a plane", "caption": "Coloured cutout from the workshop photo, 1902", "source": "Family album, photo 1902"}
+     {
+      "src": "placeholder:Anna at the blackboard, reconstruction",
+      "alt": "Anna at the blackboard",
+      "caption": "Reconstruction from the class photo of 1905",
+      "source": "Family album, class photo 1905"
+     },
+     {
+      "src": "placeholder:Josef Novak at the workbench, cutout",
+      "alt": "Josef Novak with a plane",
+      "caption": "Coloured cutout from the workshop photo, 1902",
+      "source": "Family album, photo 1902"
+     }
     ],
     "card_title": "The teacher and the joiner",
-    "card": ["In 1895 she married Josef Novák, the joiner who had made the new school benches."]
+    "card": [
+     "In 1895 she married Josef Novák, the joiner who had made the new school benches."
+    ]
    },
    "story": [
-    {"text": "On 12 May 1895 Anna married Josef Novák in the village church.", "docs": [
-     {"src": "placeholder:Marriage entry 1895, whole entry", "alt": "Marriage entry", "caption": "Marriage, 12 May 1895", "source": "Parish register Vrbna Lhota, marriages 1895, folio 12"}]},
-    {"text": "The school chronicle in her hand records sixty one pupils in 1900.", "docs": [
-     {"src": "placeholder:School chronicle page 1900", "alt": "Chronicle page in her handwriting", "caption": "Chronicle, 1900", "source": "School chronicle, page 41"},
-     {"src": "placeholder:Inspector's report 1902", "alt": "Inspector's report", "caption": "Inspection report, 1902", "source": "District archive, school board files 1902"}]},
-    {"text": "Their daughters Marie and Ludmila and their son Karel were born in the flat above the classroom.", "docs": [
-     {"src": "placeholder:Birth entry of Karel 1899", "alt": "Birth entry of Karel Novak", "caption": "Birth of Karel, 1899", "source": "Parish register Vrbna Lhota, births 1899, folio 3"}]}
+    {
+     "text": "On 12 May 1895 Anna married Josef Novák in the village church.",
+     "docs": [
+      {
+       "src": "placeholder:Marriage entry 1895, whole entry",
+       "alt": "Marriage entry",
+       "caption": "Marriage, 12 May 1895",
+       "source": "Parish register Vrbna Lhota, marriages 1895, folio 12"
+      }
+     ]
+    },
+    {
+     "text": "The school chronicle in her hand records sixty one pupils in 1900.",
+     "docs": [
+      {
+       "src": "placeholder:School chronicle page 1900",
+       "alt": "Chronicle page in her handwriting",
+       "caption": "Chronicle, 1900",
+       "source": "School chronicle, page 41"
+      },
+      {
+       "src": "placeholder:Inspector's report 1902",
+       "alt": "Inspector's report",
+       "caption": "Inspection report, 1902",
+       "source": "District archive, school board files 1902"
+      }
+     ]
+    },
+    {
+     "text": "Their daughters Marie and Ludmila and their son Karel were born in the flat above the classroom.",
+     "docs": [
+      {
+       "src": "placeholder:Birth entry of Karel 1899",
+       "alt": "Birth entry of Karel Novak",
+       "caption": "Birth of Karel, 1899",
+       "source": "Parish register Vrbna Lhota, births 1899, folio 3"
+      }
+     ]
+    }
    ],
-   "voice": {"quote": "The children came barefoot until the first frost, and then they came anyway.", "from": "Anna in the school chronicle, autumn 1908", "source": "School chronicle, page 77"},
-   "divider": {"src": "placeholder:Anna with the school bell, cutout", "alt": "Anna holding the school bell", "caption": "Cutout from the photo of 1910", "source": "Family album, photo 1910"}
+   "voice": {
+    "quote": "The children came barefoot until the first frost, and then they came anyway.",
+    "from": "Anna in the school chronicle, autumn 1908",
+    "source": "School chronicle, page 77"
+   },
+   "divider": {
+    "src": "placeholder:Anna with the school bell, cutout",
+    "alt": "Anna holding the school bell",
+    "caption": "Cutout from the photo of 1910",
+    "source": "Family album, photo 1910"
+   }
   },
   {
    "title": "The war years",
    "years": "1914-1918",
    "place": "Vrbná Lhota",
-   "header": {"src": "placeholder:Chapter 4 background: railway halt 1915", "alt": "Small railway halt", "caption": "The halt where the men left, postcard 1915", "source": "Postcard, public domain"},
-   "scene": {
-    "background": {"src": "placeholder:Painted background: schoolroom used as a sewing room", "alt": "Painted schoolroom with sewing tables", "caption": "Illustration of the sewing room", "source": "Illustration made for this page"},
-    "figures": [{"src": "placeholder:Anna sewing, reconstruction", "alt": "Anna sewing at a table", "caption": "Reconstruction from the photo of 1916", "source": "Family album, photo 1916"}],
-    "card_title": "Sewing for the front",
-    "card": ["In the afternoons the classroom became a sewing room for the village women."]
+   "header": {
+    "src": "placeholder:Chapter 4 background: railway halt 1915",
+    "alt": "Small railway halt",
+    "caption": "The halt where the men left, postcard 1915",
+    "source": "Postcard, public domain"
    },
-   "episode": {"title": "The letter of 1917", "steps": [
-    {"image": {"src": "placeholder:Field postcard from Karel 1917", "alt": "Field postcard", "caption": "Karel's last card", "source": "Family papers"}, "text": "In June 1917 a field postcard from Karel arrived, written in pencil."},
-    {"image": {"src": "placeholder:Casualty list 1917", "alt": "Casualty list column", "caption": "Casualty list", "source": "Official casualty list, 1917, page 22"}, "text": "In September his name stood in the casualty list."},
-    {"image": {"src": "placeholder:Chronicle entry about Karel 1917", "alt": "Chronicle entry", "caption": "Her entry in the chronicle", "source": "School chronicle, page 102"}, "text": "She wrote one line about him in the school chronicle and kept teaching."}
-   ]},
+   "scene": {
+    "background": {
+     "src": "placeholder:Painted background: schoolroom used as a sewing room",
+     "alt": "Painted schoolroom with sewing tables",
+     "caption": "Illustration of the sewing room",
+     "source": "Illustration made for this page"
+    },
+    "figures": [
+     {
+      "src": "placeholder:Anna sewing, reconstruction",
+      "alt": "Anna sewing at a table",
+      "caption": "Reconstruction from the photo of 1916",
+      "source": "Family album, photo 1916"
+     }
+    ],
+    "card_title": "Sewing for the front",
+    "card": [
+     "In the afternoons the classroom became a sewing room for the village women."
+    ]
+   },
+   "episode": {
+    "title": "The letter of 1917",
+    "steps": [
+     {
+      "image": {
+       "src": "placeholder:Field postcard from Karel 1917",
+       "alt": "Field postcard",
+       "caption": "Karel's last card",
+       "source": "Family papers"
+      },
+      "text": "In June 1917 a field postcard from Karel arrived, written in pencil."
+     },
+     {
+      "image": {
+       "src": "placeholder:Casualty list 1917",
+       "alt": "Casualty list column",
+       "caption": "Casualty list",
+       "source": "Official casualty list, 1917, page 22"
+      },
+      "text": "In September his name stood in the casualty list."
+     },
+     {
+      "image": {
+       "src": "placeholder:Chronicle entry about Karel 1917",
+       "alt": "Chronicle entry",
+       "caption": "Her entry in the chronicle",
+       "source": "School chronicle, page 102"
+      },
+      "text": "She wrote one line about him in the school chronicle and kept teaching."
+     }
+    ]
+   },
    "story": [
-    {"text": "Her son Karel was called up in 1916 and fell in 1917 at the age of eighteen.", "docs": [
-     {"src": "placeholder:Death entry of Karel 1917", "alt": "Death entry", "caption": "Death record, 1917", "source": "Parish register Vrbna Lhota, deaths 1917, folio 9"}]}
+    {
+     "text": "Her son Karel was called up in 1916 and fell in 1917 at the age of eighteen.",
+     "docs": [
+      {
+       "src": "placeholder:Death entry of Karel 1917",
+       "alt": "Death entry",
+       "caption": "Death record, 1917",
+       "source": "Parish register Vrbna Lhota, deaths 1917, folio 9"
+      }
+     ]
+    }
    ]
   },
   {
    "title": "The last class and the garden",
    "years": "1918-1939",
    "place": "Vrbná Lhota and Horní Brod",
-   "header": {"src": "placeholder:Chapter 5 background: garden behind the school", "alt": "Garden behind the school", "caption": "The school garden, photo 1930", "source": "School chronicle, photo page 1930"},
+   "header": {
+    "src": "placeholder:Chapter 5 background: garden behind the school",
+    "alt": "Garden behind the school",
+    "caption": "The school garden, photo 1930",
+    "source": "School chronicle, photo page 1930"
+   },
    "scene": {
-    "background": {"src": "placeholder:Painted background: farewell in the schoolyard", "alt": "Painted schoolyard with children", "caption": "Illustration of the schoolyard", "source": "Illustration made for this page"},
-    "figures": [{"src": "placeholder:Anna at sixty, cutout from the farewell photo", "alt": "Anna at sixty with flowers", "caption": "Coloured cutout from the farewell photo, 1931", "source": "Family album, photo 1931"}],
+    "background": {
+     "src": "placeholder:Painted background: farewell in the schoolyard",
+     "alt": "Painted schoolyard with children",
+     "caption": "Illustration of the schoolyard",
+     "source": "Illustration made for this page"
+    },
+    "figures": [
+     {
+      "src": "placeholder:Anna at sixty, cutout from the farewell photo",
+      "alt": "Anna at sixty with flowers",
+      "caption": "Coloured cutout from the farewell photo, 1931",
+      "source": "Family album, photo 1931"
+     }
+    ],
     "card_title": "Forty years in one room",
-    "card": ["Her last pupils gave her a pear tree. It still stands behind the building."]
+    "card": [
+     "Her last pupils gave her a pear tree. It still stands behind the building."
+    ]
    },
    "story": [
-    {"text": "She retired in June 1931 after forty years at the same school.", "docs": [
-     {"src": "placeholder:Retirement notice 1931", "alt": "Retirement notice", "caption": "Notice in the regional paper", "source": "Regional weekly, 3 July 1931, page 2"},
-     {"src": "placeholder:Pension decision 1931", "alt": "Pension decision", "caption": "Pension decision", "source": "Family papers"}]},
-    {"text": "Josef died in 1931; she spent the summers that followed with Ludmila in Horní Brod.", "docs": [
-     {"src": "placeholder:Death entry of Josef Novak 1931", "alt": "Death entry of Josef Novak", "caption": "Death of Josef, 1931", "source": "Parish register Vrbna Lhota, deaths 1931, folio 4"}]}
+    {
+     "text": "She retired in June 1931 after forty years at the same school.",
+     "docs": [
+      {
+       "src": "placeholder:Retirement notice 1931",
+       "alt": "Retirement notice",
+       "caption": "Notice in the regional paper",
+       "source": "Regional weekly, 3 July 1931, page 2"
+      },
+      {
+       "src": "placeholder:Pension decision 1931",
+       "alt": "Pension decision",
+       "caption": "Pension decision",
+       "source": "Family papers"
+      }
+     ]
+    },
+    {
+     "text": "Josef died in 1931; she spent the summers that followed with Ludmila in Horní Brod.",
+     "docs": [
+      {
+       "src": "placeholder:Death entry of Josef Novak 1931",
+       "alt": "Death entry of Josef Novak",
+       "caption": "Death of Josef, 1931",
+       "source": "Parish register Vrbna Lhota, deaths 1931, folio 4"
+      }
+     ]
+    }
    ]
   }
  ],
@@ -148,31 +524,134 @@
   "title": "What she wore",
   "intro": "Drawn from the class photos, one piece at a time.",
   "items": [
-   {"image": {"src": "placeholder:Drawing: dark wool teaching dress", "alt": "Drawing of a dark wool dress", "caption": "After the photo of 1905", "source": "Drawing made for this page"}, "name": "Teaching dress", "text": "Dark wool, high collar, a watch on a ribbon."},
-   {"image": {"src": "placeholder:Drawing: knitted shawl", "alt": "Drawing of a knitted shawl", "caption": "After the photo of 1916", "source": "Drawing made for this page"}, "name": "Shawl", "text": "Knitted in the war winters."}
+   {
+    "image": {
+     "src": "placeholder:Drawing: dark wool teaching dress",
+     "alt": "Drawing of a dark wool dress",
+     "caption": "After the photo of 1905",
+     "source": "Drawing made for this page"
+    },
+    "name": "Teaching dress",
+    "text": "Dark wool, high collar, a watch on a ribbon."
+   },
+   {
+    "image": {
+     "src": "placeholder:Drawing: knitted shawl",
+     "alt": "Drawing of a knitted shawl",
+     "caption": "After the photo of 1916",
+     "source": "Drawing made for this page"
+    },
+    "name": "Shawl",
+    "text": "Knitted in the war winters."
+   }
   ]
  },
  "closing": {
-  "background": {"src": "placeholder:Grave at the village cemetery", "alt": "Grave with a stone cross", "caption": "Her grave in Vrbna Lhota", "source": "Own photo of the researcher"},
+  "background": {
+   "src": "placeholder:Grave at the village cemetery",
+   "alt": "Grave with a stone cross",
+   "caption": "Her grave in Vrbna Lhota",
+   "source": "Own photo of the researcher"
+  },
   "title": "Vrbná Lhota, 1939",
-  "text": ["She died at home on 9 February 1939, of pneumonia, and lies beside Josef at the village cemetery."]
+  "text": [
+   "She died at home on 9 February 1939, of pneumonia, and lies beside Josef at the village cemetery."
+  ]
  },
  "people": [
-  {"group": "Parents", "people": [
-   {"name": "Václav Horák", "years": "1840-1902", "relation": "Father", "badge": {"src": "placeholder:Badge: Vaclav Horak silhouette", "alt": "Silhouette badge of Vaclav Horak", "source": "Silhouette, no photo"}},
-   {"name": "Marie Horáková", "years": "1845-1911", "relation": "Mother", "badge": {"src": "placeholder:Badge: Marie Horakova", "alt": "Badge of Marie Horakova", "source": "Family album, photo 1890"}}
-  ]},
-  {"group": "Husband", "people": [
-   {"name": "Josef Novák", "years": "1868-1931", "relation": "Husband", "badge": {"src": "placeholder:Badge: Josef Novak", "alt": "Badge of Josef Novak", "source": "Family album, photo 1902"}}
-  ]},
-  {"group": "Children", "people": [
-   {"name": "Marie Nováková", "years": "1896-1975", "relation": "Daughter", "badge": {"src": "placeholder:Badge: Marie Novakova", "alt": "Badge of Marie Novakova", "source": "Family album, photo 1920"}},
-   {"name": "Karel Novák", "years": "1899-1917", "relation": "Son", "badge": {"src": "placeholder:Badge: Karel Novak", "alt": "Badge of Karel Novak", "source": "Family album, photo 1916"}},
-   {"name": "Ludmila Nováková", "years": "1903-1988", "relation": "Daughter", "badge": {"src": "placeholder:Badge: Ludmila Novakova", "alt": "Badge of Ludmila Novakova", "source": "Family album, photo 1925"}}
-  ]},
-  {"group": "Grandchildren", "people": [
-   {"name": "Jan", "relation": "Grandson", "living": true, "childhood_photos": [{"src": "placeholder:Childhood photo of Jan", "alt": "Jan as a small boy", "caption": "As a boy", "source": "Family album"}]}
-  ]}
+  {
+   "group": "Parents",
+   "people": [
+    {
+     "name": "Václav Horák",
+     "years": "1840-1902",
+     "relation": "Father",
+     "badge": {
+      "src": "placeholder:Badge: Vaclav Horak silhouette",
+      "alt": "Silhouette badge of Vaclav Horak",
+      "source": "Silhouette, no photo"
+     }
+    },
+    {
+     "name": "Marie Horáková",
+     "years": "1845-1911",
+     "relation": "Mother",
+     "badge": {
+      "src": "placeholder:Badge: Marie Horakova",
+      "alt": "Badge of Marie Horakova",
+      "source": "Family album, photo 1890"
+     }
+    }
+   ]
+  },
+  {
+   "group": "Husband",
+   "people": [
+    {
+     "name": "Josef Novák",
+     "years": "1868-1931",
+     "relation": "Husband",
+     "badge": {
+      "src": "placeholder:Badge: Josef Novak",
+      "alt": "Badge of Josef Novak",
+      "source": "Family album, photo 1902"
+     }
+    }
+   ]
+  },
+  {
+   "group": "Children",
+   "people": [
+    {
+     "name": "Marie Nováková",
+     "years": "1896-1975",
+     "relation": "Daughter",
+     "badge": {
+      "src": "placeholder:Badge: Marie Novakova",
+      "alt": "Badge of Marie Novakova",
+      "source": "Family album, photo 1920"
+     }
+    },
+    {
+     "name": "Karel Novák",
+     "years": "1899-1917",
+     "relation": "Son",
+     "badge": {
+      "src": "placeholder:Badge: Karel Novak",
+      "alt": "Badge of Karel Novak",
+      "source": "Family album, photo 1916"
+     }
+    },
+    {
+     "name": "Ludmila Nováková",
+     "years": "1903-1988",
+     "relation": "Daughter",
+     "badge": {
+      "src": "placeholder:Badge: Ludmila Novakova",
+      "alt": "Badge of Ludmila Novakova",
+      "source": "Family album, photo 1925"
+     }
+    }
+   ]
+  },
+  {
+   "group": "Grandchildren",
+   "people": [
+    {
+     "name": "Jan",
+     "relation": "Grandson",
+     "living": true,
+     "childhood_photos": [
+      {
+       "src": "placeholder:Childhood photo of Jan",
+       "alt": "Jan as a small boy",
+       "caption": "As a boy",
+       "source": "Family album"
+      }
+     ]
+    }
+   ]
+  }
  ],
  "sources": [
   "Parish registers of Vrbna Lhota: births 1871 and 1899, marriages 1895, deaths 1917 and 1931 (fictional)",

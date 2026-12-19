@@ -28,15 +28,19 @@ import sys
 import time
 
 DEFAULT_PALETTE = {
-    # Placeholder palette. Change it in site.json; the whole site follows.
-    'paper': '#f1ece2', 'paper_hi': '#faf7f0', 'ink': '#2a231c',
-    'accent': '#9c4a26', 'accent_2': '#2f5a63', 'night': '#1f2427', 'rule': '#cfc4b2',
+    # The look of the original site: cream paper, dark brown night, rust, deep teal, orange badge ring.
+    # Change any of them in site.json; the whole site follows.
+    'paper': '#f1e8d4', 'paper_hi': '#f8f3e7', 'ink': '#2b2219', 'sepia': '#4a4034',
+    'accent': '#8f3b1d', 'accent_2': '#2f5560', 'night': '#211a13', 'rule': '#d9cbae', 'ring': '#f37021',
 }
 DEFAULT_FONTS = {
-    'heading': '"Archivo Narrow", "Arial Narrow", "Helvetica Neue", Arial, sans-serif',
-    'body': '"EB Garamond", Garamond, Georgia, "Times New Roman", serif',
+    # Archivo (condensed through font-stretch) and EB Garamond ship in web/assets/fonts (SIL OFL 1.1).
+    'heading': 'Archivo, "Arial Narrow", Arial, sans-serif',
+    'body': '"EB Garamond", Garamond, Georgia, serif',
 }
 LIVING_KEYS = {'name', 'relation', 'living', 'childhood_photos'}
+ASSETS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets')
+SILHOUETTES = ('man', 'woman', 'child', 'girl', 'baby')
 
 
 class BuildError(Exception):
@@ -55,6 +59,15 @@ class Page:
 
     def src(self, img, role):
         s = img.get('src', '')
+        if s.startswith('silhouette:'):
+            kind = s[len('silhouette:'):].strip()
+            if kind not in SILHOUETTES:
+                raise BuildError('%s: unknown silhouette "%s" (use one of %s)' % (self.slug, kind, ', '.join(SILHOUETTES)))
+            rel = 'img/sil-%s.png' % kind
+            target = os.path.join(self.out_dir, rel)
+            os.makedirs(os.path.dirname(target), exist_ok=True)
+            shutil.copy2(os.path.join(ASSETS, 'silhouettes', kind + '.png'), target)
+            return rel
         if not s:
             raise BuildError('%s: image without src (%s)' % (self.slug, img.get('alt', role)))
         if s.startswith('placeholder:'):
@@ -146,6 +159,60 @@ def multi_figure(page, items, cls):
     return '<figure class="%s">%s<figcaption>%s</figcaption></figure>' % (cls, ''.join(tags), ''.join(srcs))
 
 
+def project(bbox, w, h, lat, lon):
+    """Linear projection of lat/lon onto a map image cut to bbox [west, south, east, north].
+    Good enough for one map sheet (a few tens of km); not for a whole country."""
+    west, south, east, north = bbox
+    return (lon - west) / (east - west) * w, (north - lat) / (north - south) * h
+
+
+def old_map(page, spec, points, cls='map', route=None):
+    """An old map (or any map image) with numbered points, an optional route line and a scale bar,
+    as inline SVG inside a captioned figure. spec: image, bbox, width, height, scale_km, label.
+    points: list of (number, name, lat, lon, note, css_class)."""
+    import math
+    img = spec['image']
+    for key in ('alt', 'source'):
+        if not img.get(key):
+            raise BuildError('%s: map image %s has no %s' % (page.slug, img.get('src'), key))
+    w, h = int(spec.get('width', 1600)), int(spec.get('height', 1100))
+    bbox = spec['bbox']
+    if len(bbox) != 4 or not (bbox[0] < bbox[2] and bbox[1] < bbox[3]):
+        raise BuildError('%s: map bbox must be [west, south, east, north]' % page.slug)
+    pts = {}
+    for n, name, lat, lon, note, extra in points:
+        if not all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in (lat, lon)):
+            raise BuildError('%s: place "%s" needs lat and lon as numbers' % (page.slug, name))
+    out = ['<svg class="oldmap" viewBox="0 0 %d %d" role="img" aria-label="%s">' % (w, h, esc(img['alt'])),
+           '<image href="%s" x="0" y="0" width="%d" height="%d"></image>' % (esc(page.src(img, 'map')), w, h),
+           '<rect class="m-veil" x="0" y="0" width="%d" height="%d"></rect>' % (w, h)]
+    for n, name, lat, lon, note, extra in points:
+        x, y = project(bbox, w, h, lat, lon)
+        pts[n] = (min(max(x, 30), w - 30), min(max(y, 30), h - 30))
+    if route:
+        d = 'M' + ' L'.join('%.0f %.0f' % pts[n] for n in route if n in pts)
+        out.append('<path class="m-route" d="%s"></path>' % d)
+    for n, name, lat, lon, note, extra in points:
+        x, y = pts[n]
+        side = 'end' if x > w * .6 else 'start'
+        dx = -30 if side == 'end' else 30
+        out.append('<g class="m-pt %s"><circle class="m-dot" cx="%.0f" cy="%.0f" r="22"></circle>'
+                   '<text class="m-num" x="%.0f" y="%.0f">%s</text>'
+                   '<text class="m-lab %s" x="%.0f" y="%.0f">%s</text>%s</g>'
+                   % (esc(extra), x, y, x, y + 8, esc(n), side, x + dx, y + 2, esc(name),
+                      '<text class="m-note %s" x="%.0f" y="%.0f">%s</text>' % (side, x + dx, y + 30, esc(note)) if note else ''))
+    if spec.get('scale_km'):
+        west, south, east, north = bbox
+        mid = math.radians((north + south) / 2)
+        px = spec['scale_km'] / (111.32 * math.cos(mid)) / (east - west) * w
+        out.append('<g class="m-scale"><path d="M40 %.0f h%.0f"></path><text class="m-note start" x="40" y="%.0f">%s km</text></g>'
+                   % (h - 40, px, h - 54, esc(spec['scale_km'])))
+    out.append('</svg>')
+    cap = '<figcaption>%s<small class="src" title="Source">i %s</small></figcaption>' % (
+        esc(img['caption']) + ' ' if img.get('caption') else '', esc(img['source']))
+    return '<figure class="%s">%s%s</figure>' % (esc(cls), ''.join(out), cap)
+
+
 def paras(texts):
     return ''.join('<p>%s</p>' % esc(t) for t in texts)
 
@@ -170,13 +237,21 @@ def render_person(person, site, data_dir, out_dir, linked):
 
     if person.get('map'):
         m = person['map']
+        numbered = bool(m.get('old_map'))
         cards = ''.join(
-            '<li class="place"><h3>%s <span class="years">%s</span></h3>%s%s%s</li>' % (
+            '<li class="place"><h3>%s%s <span class="years">%s</span></h3>%s%s%s</li>' % (
+                '<span class="num">%d</span> ' % n if numbered and 'lat' in pl and 'lon' in pl else '',
                 esc(pl['name']), esc(pl.get('years', '')), figure(p, pl['then'], 'then') if pl.get('then') else '',
                 figure(p, pl['now'], 'now', cls='now') if pl.get('now') else '', paras([pl['text']]) if pl.get('text') else '')
-            for pl in m.get('places', []))
+            for n, pl in enumerate(m.get('places', []), 1))
+        if m.get('old_map'):
+            pts = [(n, pl['name'], pl['lat'], pl['lon'], pl.get('note', ''), '')
+                   for n, pl in enumerate(m.get('places', []), 1) if 'lat' in pl and 'lon' in pl]
+            drawn = old_map(p, m['old_map'], pts, route=[n for n, *_ in pts] if m['old_map'].get('route', True) else None)
+        else:
+            drawn = figure(p, m['image'], 'map', cls='map')
         out.append('<section class="migration paper"><p class="lab">Where life took %s</p><h2>%s</h2>%s<ol class="places">%s</ol></section>'
-                   % (esc(person.get('pronoun_obj', 'them')), esc(m.get('title', 'The road')), figure(p, m['image'], 'map', cls='map'), cards))
+                   % (esc(person.get('pronoun_obj', 'them')), esc(m.get('title', 'The road')), drawn, cards))
 
     if person.get('addresses'):
         rows = []
@@ -265,26 +340,138 @@ def render_person(person, site, data_dir, out_dir, linked):
 
 
 def shell(site, title, body, css_href):
+    extra = ''.join('<a href="%s">%s</a>' % (f, esc(t)) for f, t in site.get('_nav', []))
     notice = '<p class="notice">%s</p>' % esc(site['notice']) if site.get('notice') else ''
     robots = '<meta name="robots" content="noindex, nofollow">' if site.get('noindex', True) else ''
     return ('<!DOCTYPE html>\n<html lang="%s"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">%s'
             '<title>%s</title><link rel="stylesheet" href="%s"></head><body>'
-            '<nav class="top"><a href="index.html">%s</a></nav>%s<main>%s</main></body></html>\n'
-            % (esc(site.get('lang', 'en')), robots, esc(title), esc(css_href), esc(site['title']), notice, body))
+            '<nav class="top"><a href="index.html">%s</a>%s</nav>%s<main>%s</main></body></html>\n'
+            % (esc(site.get('lang', 'en')), robots, esc(title), esc(css_href), esc(site['title']), extra, notice, body))
 
 
 def css(site):
     p, f = site['palette'], site['fonts']
     head = ':root{%s--heading:%s;--body:%s}\n' % (
         ''.join('--%s:%s;' % (k.replace('_', '-'), v) for k, v in p.items()), f['heading'], f['body'])
+    faces = ''
+    if site.get('bundled_fonts', True):
+        uni = {'latin': 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD',
+               'latin-ext': 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C4,U+2C60-2C7F,U+A720-A7FF'}
+        for sub, rng in uni.items():
+            faces += ('@font-face{font-family:Archivo;font-style:normal;font-weight:400 900;font-stretch:62%% 125%%;font-display:swap;'
+                      'src:url(../fonts/archivo-%s.woff2) format("woff2");unicode-range:%s}\n' % (sub, rng))
+            faces += ('@font-face{font-family:"EB Garamond";font-style:normal;font-weight:400 600;font-display:swap;'
+                      'src:url(../fonts/ebgaramond-%s.woff2) format("woff2");unicode-range:%s}\n' % (sub, rng))
+            faces += ('@font-face{font-family:"EB Garamond";font-style:italic;font-weight:400;font-display:swap;'
+                      'src:url(../fonts/ebgaramond-italic-%s.woff2) format("woff2");unicode-range:%s}\n' % (sub, rng))
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'site.css'), encoding='utf-8') as fh:
-        return head + fh.read()
+        return faces + head + fh.read()
 
 
 def load(path):
     with open(path, encoding='utf-8') as f:
         return json.load(f)
+
+
+def tree_person(page, who, linked, read_label):
+    """One person in the tree: badge in a ring, name, years, a button to the life story when it exists."""
+    badge = who.get('badge') or {'src': 'silhouette:%s' % ('woman' if who.get('sex') == 'f' else 'man'),
+                                 'alt': 'Silhouette, no portrait', 'source': 'Generic silhouette, not a likeness'}
+    btn = ''
+    if who.get('slug') and who['slug'] in linked:
+        btn = '<a class="btn" href="%s.html">%s</a>' % (esc(who['slug']), esc(read_label))
+    dead = ' data-deceased="true"' if who.get('deceased') else ''
+    note = '<p class="note">%s</p>' % esc(who['note']) if who.get('note') else ''
+    return ('<li class="person"%s>%s<p class="who">%s</p><p class="years">%s</p>%s%s</li>'
+            % (dead, figure(page, badge, 'badge', cls='badge'), esc(who['name']), esc(who.get('years', '')), note, btn))
+
+
+def render_tree(site, data_dir, out_dir, linked):
+    """Index: title and intro over the tree; one column per side (father, mother), oldest couples at the top.
+    Deceased ancestors only: a living entry is left out with a warning."""
+    t = site['tree']
+    page = Page(data_dir, out_dir, 'index', site['palette'])
+    read_label = t.get('read_label', 'Read the life story')
+    sides = t.get('sides', {})
+    cols = {}
+    for gen in t['generations']:
+        for c in gen['couples']:
+            people = []
+            for who in c['people']:
+                if who.get('living'):
+                    print('WARNING tree: living person left out of the tree (the tree shows deceased ancestors only)')
+                    continue
+                people.append(tree_person(page, who, linked, read_label))
+            if people:
+                cols.setdefault(c.get('side', 'family'), []).append(
+                    '<li class="couple"><p class="lab">%s</p><ul class="pair">%s</ul></li>'
+                    % (esc(c.get('label') or gen['label']), ''.join(people)))
+    trunk = cols.pop('family', [])
+    order = [k for k in ('father', 'mother') if k in cols] + [k for k in cols if k not in ('father', 'mother')]
+    columns = ''.join('<div class="side %s"><h2>%s</h2><p class="lab">%s</p><ol class="couples">%s</ol></div>'
+                      % (esc(k), esc(sides.get(k, {}).get('title', k.capitalize())), esc(sides.get(k, {}).get('places', '')),
+                         ''.join(cols[k])) for k in order)
+    return ('<section class="tree"><div class="intro"><div class="sun" aria-hidden="true"></div><div class="head"><p class="lab">%s</p>'
+            '<h1>%s</h1></div>%s</div><div class="sides">%s</div>%s</section>'
+            % (esc(t.get('label', 'Family tree')), esc(t.get('title', site['title'])),
+               paras([t['intro']]) if t.get('intro') else '', columns,
+               '<div class="trunk"><ol class="couples">%s</ol></div>' % ''.join(trunk) if trunk else ''))
+
+
+def render_places(site, persons, data_dir, out_dir, linked):
+    """All places of all linked pages on one map, grouped by branch. Places need lat and lon."""
+    pm = site['places_map']
+    page = Page(data_dir, out_dir, 'places', site['palette'])
+    branches = [b['key'] for b in pm.get('branches', [])]
+    names = {b['key']: b['name'] for b in pm.get('branches', [])}
+    seen, points, cards = {}, [], {}
+    for person in persons:
+        if person['slug'] not in linked or not person.get('map'):
+            continue
+        br = person.get('branch') or 'Family'
+        for pl in person['map'].get('places', []):
+            if 'lat' not in pl or 'lon' not in pl:
+                continue
+            try:
+                key = (pl['name'], round(float(pl['lat']), 3), round(float(pl['lon']), 3))
+            except (TypeError, ValueError):
+                raise BuildError('%s: place "%s" needs lat and lon as numbers' % (person['slug'], pl.get('name')))
+            if key not in seen:
+                seen[key] = len(seen) + 1
+                fam = 'fam-%d' % (branches.index(br) + 1 if br in branches else 0)
+                points.append((seen[key], pl['name'], pl['lat'], pl['lon'], '', fam))
+            cards.setdefault(br, []).append((seen[key], pl, person))
+    groups = []
+    for br in sorted(cards, key=lambda b: branches.index(b) if b in branches else 99):
+        items = ''.join('<li class="place"><h3><span class="num">%d</span> %s <span class="years">%s</span></h3>%s%s'
+                        '<p class="who"><a href="%s.html">%s</a></p></li>'
+                        % (n, esc(pl['name']), esc(pl.get('years', '')),
+                           figure(page, pl['then'], 'then') if pl.get('then') and pl['then'].get('src') else '',
+                           paras([pl['text']]) if pl.get('text') else '', esc(person['slug']), esc(person['name']))
+                        for n, pl, person in cards[br])
+        groups.append('<div class="group"><h2>%s</h2><ol class="places">%s</ol></div>' % (esc(names.get(br, br)), items))
+    body = ('<section class="placesmap paper"><p class="lab">%s</p><h1>%s</h1>%s%s%s</section>'
+            % (esc(pm.get('label', 'Places')), esc(pm.get('title', 'Where the family lived')),
+               paras([pm['intro']]) if pm.get('intro') else '', old_map(page, pm, points, cls='map wide'), ''.join(groups)))
+    return body
+
+
+def render_album(site, data_dir, out_dir):
+    al = site['album']
+    page = Page(data_dir, out_dir, 'album', site['palette'])
+    decades = {}
+    for ph in al['photos']:
+        y = str(ph.get('year', ''))
+        key = (y[:3] + '0s') if len(y) == 4 and y.isdigit() else al.get('undated_label', 'Undated')
+        decades.setdefault(key, []).append(ph)
+    parts = []
+    for key in sorted(decades):
+        parts.append('<div class="decade"><h2>%s</h2><div class="strip">%s</div></div>'
+                     % (esc(key), ''.join(figure(page, ph, 'series', link=True) for ph in decades[key])))
+    return ('<section class="album paper"><p class="lab">%s</p><h1>%s</h1>%s%s</section>'
+            % (esc(al.get('label', 'Album')), esc(al.get('title', 'Family album')),
+               paras([al['intro']]) if al.get('intro') else '', ''.join(parts)))
 
 
 def build(data_dir, out_dir):
@@ -294,10 +481,17 @@ def build(data_dir, out_dir):
     people_dir = os.path.join(data_dir, 'people')
     persons = [load(os.path.join(people_dir, f)) for f in sorted(os.listdir(people_dir)) if f.endswith('.json')]
     linked = {x['slug'] for x in persons if x.get('gate') == 'passed'}
+    site['_nav'] = [(f, t) for f, t, k in (('places.html', site.get('places_map', {}).get('nav', 'Places'), 'places_map'),
+                                           ('album.html', site.get('album', {}).get('nav', 'Album'), 'album')) if site.get(k)]
 
     os.makedirs(os.path.join(out_dir, 'css'), exist_ok=True)
     os.makedirs(os.path.join(out_dir, '_gate'), exist_ok=True)
     # The CSS file name carries a hash of its content: a changed stylesheet is a new file (caches keep old ones).
+    fonts_src = os.path.join(ASSETS, 'fonts')
+    if site.get('bundled_fonts', True) and os.path.isdir(fonts_src):
+        os.makedirs(os.path.join(out_dir, 'fonts'), exist_ok=True)
+        for fn in [n for n in os.listdir(fonts_src) if n.endswith(".woff2")]:   # licences stay in the repo
+            shutil.copy2(os.path.join(fonts_src, fn), os.path.join(out_dir, 'fonts', fn))
     sheet = css(site)
     css_href = 'css/site-%s.css' % hashlib.sha1(sheet.encode('utf-8')).hexdigest()[:10]
     with open(os.path.join(out_dir, *css_href.split('/')), 'w', encoding='utf-8') as f:
@@ -310,7 +504,8 @@ def build(data_dir, out_dir):
         body = ''.join(render_person(person, site, data_dir, out_dir, linked))
         with open(os.path.join(out_dir, file), 'w', encoding='utf-8') as f:
             f.write(shell(site, '%s, %s' % (person['name'], person['title']), body, css_href))
-        living = [w for g in person.get('people', []) for w in g['people'] if w.get('living')]
+        # Only the field names of living people go into the manifest (the gate warns about extra fields); no values.
+        living = [{'keys': sorted(w)} for g in person.get('people', []) for w in g['people'] if w.get('living')]
         manifest.append({'slug': slug, 'file': file, 'gate': person.get('gate', 'pending'),
                          'chapters': len(person['chapters']), 'living': living,
                          'branch': person.get('branch', '')})
@@ -324,11 +519,24 @@ def build(data_dir, out_dir):
         esc(b), ''.join('<li><a href="%s.html"><strong>%s</strong> <span class="years">%s</span><br>%s</a></li>'
                         % (esc(x['slug']), esc(x['name']), esc(x['years']), esc(x['title'])) for x in xs))
         for b, xs in sorted(branches.items()))
+    overview = []
+    if site.get('places_map'):
+        with open(os.path.join(out_dir, 'places.html'), 'w', encoding='utf-8') as f:
+            f.write(shell(site, site['places_map'].get('title', 'Places'), render_places(site, persons, data_dir, out_dir, linked), css_href))
+        overview.append('places.html')
+    if site.get('album'):
+        with open(os.path.join(out_dir, 'album.html'), 'w', encoding='utf-8') as f:
+            f.write(shell(site, site['album'].get('title', 'Album'), render_album(site, data_dir, out_dir), css_href))
+        overview.append('album.html')
+    tree = render_tree(site, data_dir, out_dir, linked) if site.get('tree') else ''
+    links = ''.join('<li><a href="%s">%s</a></li>' % (f, esc(t)) for f, t in site['_nav'])
+    index_body = '%s<section class="index paper"><h1>%s</h1>%s%s</section>' % (
+        tree, esc(site.get('pages_title', site['title'])), menu, '<ul class="overview">%s</ul>' % links if links else '')
     with open(os.path.join(out_dir, 'index.html'), 'w', encoding='utf-8') as f:
-        f.write(shell(site, site['title'], '<section class="index paper"><h1>%s</h1>%s</section>' % (esc(site['title']), menu), css_href))
+        f.write(shell(site, site['title'], index_body, css_href))
 
     with open(os.path.join(out_dir, '_gate', 'pages.json'), 'w', encoding='utf-8') as f:
-        json.dump({'pages': manifest, 'gate': site.get('gate', {}), 'reference_page': site.get('reference_page', '')},
+        json.dump({'pages': manifest, 'overview': overview, 'gate': site.get('gate', {}), 'reference_page': site.get('reference_page', '')},
                   f, ensure_ascii=False, indent=1)
     print('built index.html with %d linked page(s); manifest in _gate/pages.json' % len(linked))
 
@@ -409,6 +617,9 @@ def main(argv):
         return 1
     except (OSError, ValueError) as e:
         print('BUILD FAILED: cannot read the data (%s: %s)' % (e.__class__.__name__, e))
+        return 1
+    except TypeError as e:
+        print('BUILD FAILED: a value has the wrong type (%s); check numbers and lists against web/builder/SCHEMA.md' % e)
         return 1
     except KeyError as e:
         print('BUILD FAILED: a required field is missing in the data: %s (web/builder/SCHEMA.md)' % e)

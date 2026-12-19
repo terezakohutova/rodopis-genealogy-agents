@@ -150,15 +150,89 @@ class TestWebBuilder(unittest.TestCase):
         gate = run('gate.py', self.out)
         self.assertEqual(gate.returncode, 0, gate.stdout)
 
+    def test_overview_pages_tree_map_album(self):
+        index = read(os.path.join(self.out, 'index.html'))
+        self.assertIn('class="tree"', index)
+        self.assertIn('img/sil-man.png', index)
+        self.assertIn('href="places.html"', index)
+        self.assertIn('href="album.html"', index)
+        places = read(os.path.join(self.out, 'places.html'))
+        self.assertIn('<svg class="oldmap"', places)
+        self.assertIn('class="m-route"', read(os.path.join(self.out, EXAMPLE_PAGE)))
+        self.assertTrue(os.path.isfile(os.path.join(self.out, 'album.html')))
+        css = [f for f in os.listdir(os.path.join(self.out, 'css')) if f.endswith('.css')]
+        self.assertTrue(css and 'font-face' in read(os.path.join(self.out, 'css', css[0])))
+        self.assertTrue(os.path.isfile(os.path.join(self.out, 'fonts', 'archivo-latin.woff2')))
+
+    def test_gate_fails_on_a_script_in_an_overview_page(self):
+        dst = os.path.join(self.tmp, 'ov-script')
+        shutil.copytree(self.out, dst)
+        page = os.path.join(dst, 'places.html')
+        with open(page, 'w', encoding='utf-8') as f:
+            f.write(read(os.path.join(self.out, 'places.html')).replace('</main>', '<script>x()</script></main>'))
+        gate = run('gate.py', dst)
+        self.assertEqual(gate.returncode, 1, gate.stdout)
+
+    def test_gate_fails_when_a_font_is_missing(self):
+        dst = os.path.join(self.tmp, 'nofont')
+        shutil.copytree(self.out, dst)
+        os.remove(os.path.join(dst, 'fonts', 'archivo-latin.woff2'))
+        gate = run('gate.py', dst)
+        self.assertEqual(gate.returncode, 1, gate.stdout)
+        self.assertIn('missing file', gate.stdout)
+
+    def test_gedcom_tree_keeps_living_people_out(self):
+        ged = os.path.join(self.tmp, 't.ged')
+        with open(ged, 'w', encoding='utf-8') as f:
+            f.write('0 HEAD\n0 @I1@ INDI\n1 NAME Petr /Test/\n1 FAMC @F1@\n'
+                    '0 @I2@ INDI\n1 NAME Karel /Test/\n1 SEX M\n1 BIRT\n2 DATE 1960\n'
+                    '0 @I3@ INDI\n1 NAME Eva /Testova/\n1 SEX F\n1 BIRT\n2 DATE 1880\n1 DEAT\n2 DATE 1950\n'
+                    '0 @F1@ FAM\n1 HUSB @I2@\n1 WIFE @I3@\n0 TRLR\n')
+        res = run('gedcom_tree.py', ged, 'I1')
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        self.assertIn('Eva Testova', res.stdout)
+        self.assertNotIn('Karel', res.stdout)
+
+    def test_gate_catches_hidden_text_and_scripts(self):
+        self.gate_fails('comment', '<section class="sources">', '<!-- Jan born 1990 --><section class="sources">', 'comment')
+        self.gate_fails('cdata', '<section class="sources">', '<svg><text><![CDATA[Jan 1990]]></text></svg><section class="sources">', 'CDATA')
+        self.gate_fails('jslink', '<section class="sources">', '<a href="javascript:alert(1)">x</a><section class="sources">', 'scheme')
+
+    def test_gate_reads_an_iso_birth_date_as_no_death(self):
+        dst = os.path.join(self.tmp, 'iso')
+        shutil.copytree(self.out, dst)
+        page = os.path.join(dst, 'index.html')
+        text = read(page)
+        m = re.search(r'<p class="years">([^<]+)</p>', text)
+        with open(page, 'w', encoding='utf-8') as f:
+            f.write(text.replace(m.group(0), '<p class="years">1985-03-12</p>', 1))
+        gate = run('gate.py', dst)
+        self.assertEqual(gate.returncode, 1, gate.stdout)
+
+    def test_gedcom_tree_ranges_and_loops(self):
+        ged = os.path.join(self.tmp, 'r.ged')
+        with open(ged, 'w', encoding='utf-8') as f:
+            f.write('0 HEAD\n0 @I1@ INDI\n1 NAME Petr /Test/\n1 FAMC @F1@\n'
+                    '0 @I2@ INDI\n1 NAME Vera /Range/\n1 SEX F\n1 BIRT\n2 DATE BET 1900 AND 1990\n1 FAMC @F1@\n'
+                    '0 @I3@ INDI\n1 NAME Ota /Nedead/\n1 SEX M\n1 BIRT\n2 DATE 1950\n1 DEAT N\n'
+                    '0 @F1@ FAM\n1 HUSB @I3@\n1 WIFE @I2@\n0 TRLR\n')
+        res = run('gedcom_tree.py', ged, 'I1', '--generations', '30')
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        self.assertNotIn('Vera', res.stdout)
+        self.assertNotIn('Ota', res.stdout)
+
     def test_gate_fails_on_an_em_dash(self):
         dst = self.broken_copy('dash', 'Forty years in one classroom', 'Forty years ' + chr(0x2014) + ' in one classroom')
         gate = run('gate.py', dst)
         self.assertEqual(gate.returncode, 1, gate.stdout)
         self.assertIn('dash', gate.stdout)
 
+    def signature_src(self):
+        return re.search(r'<figure class="signature"><img src="([^"]+)"', read(os.path.join(self.out, EXAMPLE_PAGE))).group(1)
+
     def test_gate_fails_on_a_duplicate_image(self):
         src = re.search(r'<img class="bg" src="([^"]+)"', read(os.path.join(self.out, EXAMPLE_PAGE))).group(1)
-        dst = self.broken_copy('dup', 'src="img/route-map.svg"', 'src="%s"' % src)
+        dst = self.broken_copy('dup', 'src="%s"' % self.signature_src(), 'src="%s"' % src)
         gate = run('gate.py', dst)
         self.assertEqual(gate.returncode, 1, gate.stdout)
         self.assertIn('used 2x', gate.stdout)
@@ -178,8 +252,9 @@ class TestWebBuilder(unittest.TestCase):
 
     def test_gate_normalises_duplicate_images(self):
         src = re.search(r'<img class="bg" src="([^"]+)"', read(os.path.join(self.out, EXAMPLE_PAGE))).group(1)
-        self.gate_fails('dup_dot', 'src="img/route-map.svg"', 'src="./%s#x"' % src, 'used 2x')
-        self.gate_fails('dup_srcset', 'src="img/route-map.svg"', 'src="img/route-map.svg" srcset="%s 2x"' % src, 'used 2x')
+        sig = self.signature_src()
+        self.gate_fails('dup_dot', 'src="%s"' % sig, 'src="./%s#x"' % src, 'used 2x')
+        self.gate_fails('dup_srcset', 'src="%s"' % sig, 'src="%s" srcset="%s 2x"' % (sig, src), 'used 2x')
 
     def test_gate_guards_living_people(self):
         self.gate_fails('living_alt', 'alt="Childhood photo"', 'alt="Jan born 1987 in Brno"', 'living person')
