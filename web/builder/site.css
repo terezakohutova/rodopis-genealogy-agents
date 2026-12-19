@@ -1,63 +1,40 @@
-/* Ancestor site, in the look of the original family site: dark brown night, cream paper cards,
-   rust and deep teal, condensed Archivo capitals, EB Garamond text, badges in an orange ring.
-   Colours and fonts come from site.json (CSS variables above); change them there. */
+/* Ancestor site. The palette and fonts above come from site.json; change them there. */
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--night);color:var(--paper-hi);font-family:var(--body);font-size:20px;line-height:1.5}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:19px;line-height:1.55}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--accent)}
-h1,h2,h3{font-family:var(--heading);font-stretch:68%;font-weight:800;text-transform:uppercase;line-height:.95;margin:0 0 .35em;letter-spacing:0}
-h1{font-size:clamp(56px,8.5vw,128px)}
-h2{font-size:clamp(34px,4.4vw,60px)}
-h3{font-size:clamp(22px,2.2vw,30px)}
-.lab{font-family:var(--heading);font-stretch:80%;font-weight:600;font-size:13px;line-height:16px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 .7em}
-.years{white-space:nowrap;font-family:var(--heading);font-stretch:80%;font-weight:600;font-size:.8em;letter-spacing:.04em}
-a:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
-
-/* Top bar: rust stripe, name of the site on the left, sections on the right */
-nav.top{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;min-height:64px;
-  padding:0 clamp(16px,4vw,56px);background:var(--night);border-top:6px solid var(--accent);border-bottom:1px solid var(--sepia);
-  font-family:var(--heading);font-stretch:80%;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:14px}
-nav.top a{color:var(--paper-hi);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-nav.top a:first-child{font-size:24px;font-stretch:68%;font-weight:800;letter-spacing:0;margin-right:auto}
-nav.top a+a{border-bottom:2px solid transparent}
-nav.top a+a:hover{border-bottom-color:var(--accent)}
+h1,h2,h3{font-family:var(--heading);font-weight:700;line-height:1.05;margin:0 0 .4em;text-transform:uppercase;letter-spacing:.01em}
+h1{font-size:clamp(40px,7vw,96px)}
+h2{font-size:clamp(28px,4vw,52px)}
+h3{font-size:clamp(20px,2.2vw,28px)}
+.lab{font-family:var(--heading);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0 0 .6em}
+.years{white-space:nowrap;color:var(--accent-2)}
+nav.top{padding:10px clamp(16px,4vw,56px);font-family:var(--heading);text-transform:uppercase;letter-spacing:.12em;font-size:14px;background:var(--night)}
+nav.top a{color:var(--paper-hi);text-decoration:none}
 .notice{margin:0;padding:8px clamp(16px,4vw,56px);background:var(--accent);color:var(--paper-hi);font-size:15px}
-main>section{padding:clamp(32px,5vw,80px) clamp(16px,4vw,56px)}
-.paper{background:var(--paper-hi);color:var(--ink);position:relative}
-.paper .years{color:var(--accent-2)}
+main>section{padding:clamp(28px,5vw,72px) clamp(16px,5vw,72px)}
+.paper{background:var(--paper-hi);border-top:3px solid var(--rule)}
 figure{margin:0}
-figcaption{font-size:14px;opacity:.85;margin-top:6px}
-small.src{display:block;font-family:var(--heading);font-stretch:80%;font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
-.btn{display:inline-block;margin-top:8px;padding:8px 14px;background:var(--accent);color:var(--paper-hi);text-decoration:none;
-  font-family:var(--heading);font-stretch:68%;font-weight:800;font-size:15px;line-height:1.05;text-transform:uppercase;letter-spacing:.02em}
-.btn:hover{background:var(--ink)}
+figcaption{font-size:14px;color:var(--ink);opacity:.8;margin-top:6px}
+small.src{display:block;font-size:12px;opacity:.75}
 
-/* Hero: a painted scene across the full width, the paper card on the right */
-.hero{position:relative;min-height:min(92vh,860px);display:flex;align-items:center;background:var(--night);overflow:hidden;padding-top:56px;padding-bottom:56px}
+/* Hero: full-width scene, the person in front, real signature, three facts */
+.hero{position:relative;min-height:min(88vh,780px);display:flex;align-items:flex-end;background:var(--night);overflow:hidden}
 .hero-art,.scene-art{position:absolute;inset:0}
 .hero-art img.bg,.scene-art img.bg{width:100%;height:100%;object-fit:cover}
-.hero-art img.figure,.scene-art img.figure{position:absolute;bottom:0;left:5%;height:88%;width:auto;filter:drop-shadow(0 18px 28px rgba(0,0,0,.45))}
-.scene-art img.figure+img.figure{left:auto;right:44%}
-.hero-art figcaption,.scene-art figcaption{position:absolute;left:12px;bottom:8px;color:var(--paper-hi);max-width:40%;text-shadow:0 1px 3px rgba(0,0,0,.8)}
-.hero-card,.scene .card,.closing .card,.head-card{position:relative;margin-left:auto;max-width:580px;background:var(--paper-hi);color:var(--ink);
-  padding:clamp(22px,3vw,44px);box-shadow:0 22px 44px rgba(0,0,0,.45)}
-.hero-card h1{font-size:clamp(44px,5.4vw,88px);overflow-wrap:anywhere;hyphens:auto}
+.hero-art img.figure,.scene-art img.figure{position:absolute;bottom:0;left:6%;height:86%;width:auto;filter:drop-shadow(0 18px 28px rgba(0,0,0,.45))}
+.scene-art img.figure+img.figure{left:auto;right:42%}
+.hero-art figcaption,.scene-art figcaption{position:absolute;left:12px;bottom:6px;color:var(--paper-hi);max-width:40%}
+.hero-card,.scene .card,.closing .card,.head-card{position:relative;margin-left:auto;max-width:560px;background:var(--paper-hi);padding:clamp(18px,3vw,36px);box-shadow:0 18px 36px rgba(0,0,0,.35)}
 .hero-card .name{font-size:24px;margin:0}
 .hero-card .relation{font-style:italic;margin:.3em 0}
-.facts{margin:.8em 0 0;padding-left:1.2em;font-size:20px}
-figure.signature{margin:.6em 0}
-figure.signature img{max-height:96px;width:auto;mix-blend-mode:multiply}
-figure.signature figcaption{font-family:var(--heading);font-stretch:80%;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
-
-/* Torn paper edge between a scene and the paper that follows */
-.hero+.paper::before,.scene+.paper::before,.chapter-head+.paper::before,.closing+.paper::before{content:"";position:absolute;left:0;right:0;top:-14px;height:16px;
-  background:var(--paper-hi);clip-path:polygon(0 60%,4% 20%,9% 70%,15% 30%,22% 80%,29% 25%,36% 65%,44% 15%,52% 70%,60% 30%,68% 75%,75% 20%,83% 60%,90% 25%,96% 70%,100% 35%,100% 100%,0 100%)}
+.facts{margin:.8em 0 0;padding-left:1.2em;font-size:21px}
+figure.signature img{max-height:90px;width:auto;mix-blend-mode:multiply}
 
 /* Migration map and addresses: places only, then large and today small */
 .map img{width:100%;max-width:1100px;margin:0 auto}
-.places,.addresses ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:30px 24px}
-.place figure.then img,.addresses figure.then img{border:8px solid var(--paper);box-shadow:0 14px 28px rgba(43,34,25,.32)}
+.places,.addresses ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
 .pair{display:flex;gap:10px;align-items:flex-end}
 .pair figure:first-child,.pair .empty:first-child{flex:3}
 .pair .now,.pair .empty.small{flex:1}
@@ -66,95 +43,37 @@ figure.signature figcaption{font-family:var(--heading);font-stretch:80%;font-siz
 .empty.small{min-height:80px}
 
 /* Chapters: header with the place, scene, series, story with document crops per claim */
-.chapter-head{position:relative;min-height:360px;display:flex;align-items:flex-end;overflow:hidden;background:var(--night)}
+.chapter-head{position:relative;min-height:340px;display:flex;align-items:flex-end;overflow:hidden;background:var(--night)}
 .head-bg{position:absolute;inset:0}
-.head-bg img{width:100%;height:100%;object-fit:cover;opacity:.7}
-.head-bg figcaption{position:absolute;right:12px;bottom:8px;color:var(--paper-hi)}
+.head-bg img{width:100%;height:100%;object-fit:cover;opacity:.75}
+.head-bg figcaption{position:absolute;right:12px;bottom:6px;color:var(--paper-hi)}
 .head-card{margin-left:0}
-.scene,.closing{position:relative;min-height:min(84vh,720px);display:flex;align-items:center;overflow:hidden;background:var(--night)}
-.series{background:var(--night)}
-.series .strip{display:flex;gap:18px;overflow-x:auto;padding:10px 0 18px}
-.series .strip figure{flex:0 0 min(320px,80vw);background:var(--paper-hi);color:var(--ink);padding:10px 10px 12px;box-shadow:0 10px 22px rgba(0,0,0,.4)}
-.series .strip figure:nth-child(odd){transform:rotate(-.8deg)}
-.series .strip figure:nth-child(even){transform:rotate(.9deg)}
-.claim{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-start;max-width:1240px;margin:0 auto 30px}
+.scene,.closing{position:relative;min-height:min(80vh,680px);display:flex;align-items:center;overflow:hidden;background:var(--night)}
+.series .strip{display:flex;gap:16px;overflow-x:auto;padding:10px 0 18px}
+.series .strip figure{flex:0 0 min(320px,80vw);background:var(--paper-hi);padding:10px;box-shadow:0 8px 18px rgba(0,0,0,.2)}
+.claim{display:flex;flex-wrap:wrap;gap:20px 36px;align-items:flex-start;max-width:1200px;margin:0 auto 28px}
 .claim>p{flex:1 1 380px;margin:0}
-.docs{flex:1 1 300px;display:flex;flex-wrap:wrap;gap:18px}
-figure.doc{flex:1 1 220px;background:var(--paper);padding:8px;box-shadow:0 8px 16px rgba(43,34,25,.28);transform:rotate(-.6deg)}
+.docs{flex:1 1 300px;display:flex;flex-wrap:wrap;gap:16px}
+figure.doc{flex:1 1 220px;background:var(--paper);padding:8px;box-shadow:0 6px 14px rgba(0,0,0,.22);transform:rotate(-.6deg)}
 figure.doc:nth-child(even){transform:rotate(.7deg)}
-.voice{background:var(--accent-2)}
-.voice blockquote{max-width:840px;margin:0 auto;font-size:clamp(24px,2.8vw,36px);font-style:italic;border-left:6px solid var(--ring);padding-left:24px}
+.voice blockquote{max-width:820px;margin:0 auto;font-size:clamp(22px,2.6vw,32px);font-style:italic;border-left:6px solid var(--accent);padding-left:24px}
 .voice footer{font-size:16px;font-style:normal;margin-top:10px}
-.episode{background:var(--paper);color:var(--ink)}
 .episode .steps{list-style:none;padding:0;max-width:900px;margin:0 auto}
-.episode .step{position:sticky;top:84px;background:var(--paper-hi);padding:18px;margin-bottom:60vh;box-shadow:0 12px 26px rgba(0,0,0,.25)}
+.episode .step{position:sticky;top:20px;background:var(--paper-hi);padding:18px;margin-bottom:60vh;box-shadow:0 10px 24px rgba(0,0,0,.25)}
 .episode .step:last-child{margin-bottom:0}
-.cutout{display:flex;justify-content:center;background:var(--paper-hi);color:var(--ink)}
-.cutout-fig img{max-height:540px;width:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.35))}
+.cutout{display:flex;justify-content:center;background:var(--paper)}
+.cutout-fig img{max-height:520px;width:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.35))}
 
 /* What they wore, closing, people around */
-.vitrine{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:30px}
-.people .group ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:26px}
+.vitrine{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
+.people .group ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:24px}
 .person{width:170px;text-align:center}
-.person figure.badge img,.person figure.childhood img{width:120px;height:120px;border-radius:50%;object-fit:cover;margin:0 auto;
-  border:4px solid var(--ring);box-shadow:0 0 0 3px var(--paper-hi),0 8px 16px rgba(0,0,0,.3);background:var(--paper)}
-.person figure.badge figcaption,.person figure.childhood figcaption{font-size:10px;opacity:.6}
-.person .who{font-family:var(--heading);font-stretch:68%;font-weight:800;text-transform:uppercase;font-size:19px;line-height:1.05;margin:.4em 0 .15em}
+.person figure.badge img,.person figure.childhood img{width:120px;height:120px;border-radius:50%;object-fit:cover;margin:0 auto}
+.person .who{font-weight:700;margin:.4em 0 0}
 .person .rel{margin:0;font-size:16px}
-.sources{background:var(--paper);color:var(--ink)}
 .sources ol{font-size:15px}
-
-/* Index: tree first, then the life stories and the overview pages */
-.tree{position:relative;overflow:hidden;background:var(--night)}
-.tree .intro{position:relative;display:flex;flex-wrap:wrap;gap:20px 56px;align-items:flex-end;justify-content:space-between;max-width:1320px;margin:0 auto 40px}
-.tree .intro>p{position:relative;max-width:520px;margin:0;font-size:23px;color:var(--paper)}
-.tree .head .lab{color:var(--rule)}
-.tree .head{position:relative}
-.tree .sun{position:absolute;right:-12vw;top:-16vw;width:46vw;height:46vw;border-radius:50%;background:var(--accent);opacity:.9}
-.tree .sides{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:clamp(16px,3vw,48px);max-width:1320px;margin:0 auto}
-.tree .side{background:rgba(248,243,231,.05);padding:18px 10px 8px;text-align:center}
-.tree .side>.lab{color:var(--rule)}
-.tree .couples{list-style:none;padding:0;margin:0}
-.tree .couple{position:relative;padding:4px 0 30px}
-.tree .couple::after{content:"";position:absolute;left:50%;bottom:4px;width:2px;height:22px;background:var(--rule)}
-.tree .couple:last-child::after{display:none}
-.tree .couple>.lab{color:var(--rule)}
-.tree .pair{position:relative;list-style:none;padding:0;display:flex;justify-content:center;align-items:flex-start;gap:clamp(8px,1.6vw,24px)}
-.tree .pair::before{content:"";position:absolute;left:30%;right:30%;top:58px;height:2px;background:var(--rule)}
-.tree .person{position:relative;width:160px}
-.tree .person figure.badge img{width:112px;height:112px;box-shadow:0 0 0 3px var(--night),0 10px 20px rgba(0,0,0,.5)}
-.tree .person .who{color:var(--paper-hi)}
-.tree .person .years{display:block;color:var(--rule);font-size:14px}
-.tree .person .note{margin:0;font-style:italic;font-size:15px;color:var(--rule)}
-.tree .trunk{position:relative;max-width:700px;margin:28px auto 0;text-align:center;border-top:2px solid var(--rule);padding-top:18px}
-.migration .num{display:inline-block;min-width:1.5em;text-align:center;background:var(--accent);color:var(--paper-hi);border-radius:50%;margin-right:.2em}
-/* Badge sources stay in the page for screen readers and the gate, not as visible clutter */
-.person figure.badge figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.index ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px}
-.index a{display:block;padding:16px 18px;background:var(--paper);text-decoration:none;color:var(--ink);border-left:6px solid var(--accent);box-shadow:0 8px 18px rgba(43,34,25,.18)}
-.index a strong{font-family:var(--heading);font-stretch:68%;font-weight:800;text-transform:uppercase;font-size:24px}
-.index .overview{margin-top:28px}
-
-/* Old map with points (person map and the places page) */
-figure.map svg.oldmap{display:block;width:100%;height:auto;background:var(--paper);border:10px solid var(--paper);box-shadow:0 16px 32px rgba(43,34,25,.35)}
-.oldmap .m-veil{fill:var(--paper);opacity:.28}
-.oldmap .m-route{fill:none;stroke:var(--accent);stroke-width:7;stroke-dasharray:22 14;stroke-linecap:round}
-.oldmap .m-dot{fill:var(--accent);stroke:var(--paper-hi);stroke-width:5}
-.oldmap .fam-2 .m-dot{fill:var(--accent-2)}
-.oldmap .m-num{fill:var(--paper-hi);font:800 26px var(--heading);text-anchor:middle}
-.oldmap .m-lab{fill:var(--ink);font:800 44px var(--heading);font-stretch:68%;text-transform:uppercase;paint-order:stroke;stroke:var(--paper-hi);stroke-width:8px}
-.oldmap .m-note{fill:var(--ink);font:italic 26px var(--body);paint-order:stroke;stroke:var(--paper-hi);stroke-width:6px}
-.oldmap .start{text-anchor:start}.oldmap .end{text-anchor:end}
-.oldmap .m-scale path{stroke:var(--ink);stroke-width:6}
-.placesmap .num{display:inline-block;min-width:1.5em;text-align:center;background:var(--accent);color:var(--paper-hi);border-radius:50%;margin-right:.2em}
-.placesmap .group{margin-top:40px}
-
-/* Album: whole photos by decade, like prints on a table */
-.album .decade{margin-top:34px}
-.album .strip{display:flex;flex-wrap:wrap;gap:22px}
-.album .strip figure{flex:0 1 min(300px,100%);background:#fff;padding:10px 10px 14px;box-shadow:0 10px 22px rgba(43,34,25,.28)}
-.album .strip figure:nth-child(3n+1){transform:rotate(-1deg)}
-.album .strip figure:nth-child(3n+2){transform:rotate(.8deg)}
+.index ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.index a{display:block;padding:14px;background:var(--paper);text-decoration:none;color:var(--ink);border-left:5px solid var(--accent)}
 
 /* Calm motion only */
 @media (prefers-reduced-motion:no-preference){
@@ -163,14 +82,9 @@ figure.map svg.oldmap{display:block;width:100%;height:auto;background:var(--pape
 }
 @media (max-width:700px){
   body{font-size:18px}
-  nav.top{gap:4px 16px}
-  .hero,.scene,.closing{flex-direction:column;align-items:stretch;min-height:0;padding-top:0}
+  .hero,.scene,.closing{flex-direction:column;align-items:stretch;min-height:0}
   .hero-art,.scene-art{position:relative;height:62vh}
   .hero-art img.figure,.scene-art img.figure{height:80%}
   .hero-art figcaption,.scene-art figcaption{max-width:90%}
   .hero-card,.scene .card,.closing .card{margin:0}
-  .tree .person{width:128px}
-  .tree .person figure.badge img{width:88px;height:88px}
-  .tree .pair::before{top:46px}
-  .oldmap .m-note{display:none}
 }

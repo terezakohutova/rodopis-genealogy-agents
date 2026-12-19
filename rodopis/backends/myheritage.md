@@ -1,7 +1,5 @@
 # Backend: MyHeritage through Claude in Chrome
 
-Many more traps and shortcuts from daily use: [myheritage-field-notes.md](myheritage-field-notes.md).
-
 Used when `rodopis.config.md` says `backend: myheritage`. Only `genealogy-agent` touches the browser and the tree; members never do. You log in to MyHeritage yourself in Chrome; the agent never types credentials.
 
 These are techniques proven over many runs on a large tree (thousands of people, cards with fifty and more citations). MyHeritage changes its interface; when a step stops working, find the new way, then write it here once, into the right section.

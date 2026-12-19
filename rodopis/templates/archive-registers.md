@@ -57,14 +57,3 @@ rod-archivy creates `genealogy/archives/institutions.md`, `genealogy/archives/re
 ```
 
 - One row per recommendation, straight from the reply. Use these before writing a new letter.
-
-## Additions for data boxes and payments (rule 43)
-
-- `requests.md`, column "Channel": e-mail / form / data box / post / in person. Status values also: "data box message prepared", "receipt confirmed", "waiting for payment (details in to-pay.md)".
-- `institutions.md`, column "How to apply": also "data box ID (source)" and "pays before / after (invoice)".
-- `genealogy/archives/to-pay.md`:
-
-```
-| # | Institution | Request # | Amount | Currency | Account | Payment reference | Due | For what | Details from | Paid on (researcher) |
-|---|---|---|---|---|---|---|---|---|---|---|
-```

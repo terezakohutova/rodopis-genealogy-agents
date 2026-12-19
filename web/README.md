@@ -4,11 +4,7 @@ An optional last step of Rodopis: once a person is fully researched, they get th
 
 - [quality-gate.md](quality-gate.md): the mandatory minimum every page must meet before it is linked
 - [deploy.md](deploy.md): surgical deploy, build lock, the password check after every deploy
-- [builder/](builder/): a working static builder, gate and deploy helper (Python 3, standard library only); data format in [builder/SCHEMA.md](builder/SCHEMA.md). Besides the person pages it builds the family tree on the index, `places.html` (all places on one old map) and `album.html`
-- [builder/gedcom_tree.py](builder/gedcom_tree.py): GEDCOM export to the tree block of `site.json`, deceased ancestors only
-- [hosting/](hosting/): Netlify set-up for the whole site behind a password (edge function, `netlify.toml`, security headers)
-- [assets/](assets/): fonts (SIL OFL), generic silhouettes for people without a photo, two style references for image prompts
-- [../docs/QUICKSTART-5-days.md](../docs/QUICKSTART-5-days.md): the whole thing in five days
+- [builder/](builder/): a working static builder, gate and deploy helper (Python 3, standard library only); data format in [builder/SCHEMA.md](builder/SCHEMA.md)
 
 ## Try it
 
@@ -20,10 +16,6 @@ python web/builder/gate.py out/
 Open `out/index.html` in a browser. The example person, Anna Nováková, is fictional, and so is every place, document and image on her page; the images are generated placeholders.
 
 For your own site keep the data in `genealogy/web/` (ignored by git): `site.json`, `people/<slug>.json`, `img/`. Build into `genealogy/web/out/`, under the site's one lock whenever more than one session may work on it: `sh web/builder/locked-build.sh genealogy/web genealogy/web/out` (lock `genealogy/web/_build.lock`, see [deploy.md](deploy.md)). `out/` and `_deploy*/` are ignored by git too.
-
-## The look
-
-The defaults reproduce the original family site: a dark brown night background with a rust stripe and a rust "sun" behind the tree, cream paper cards with soft shadows and torn edges, condensed Archivo capitals for headings, EB Garamond for text, portrait badges in an orange ring, rust buttons. Paintings follow one style reference ([assets/style-reference/](assets/style-reference/)). Change colours and fonts in `site.json`; keep one look for the whole site.
 
 ## One page per person
 

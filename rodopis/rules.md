@@ -190,7 +190,7 @@ With a tree platform that offers matches (MyHeritage Smart Matches and Record Ma
 - **Certain means confirm.** Certain = the same person by several independent facts (name, dates, place, spouse or parents), even if the other tree has a different year; note the date conflict for checking and import nothing.
 - **Everything else is rejected,** with a short reason in the match queue. When reading an original would settle it cheaply, read it first.
 - Matches on living people are decided by the same rule, without any search about them (rule 1).
-- **No scripts against the site.** Matches are decided and clicked one by one with the normal browser tools; the platform's own "Reject all" button is the one exception, in the order of rule 37. Bulk automation of a commercial site breaks its terms of service and can cost the researcher the account.
+- **No scripts against the site.** Matches are decided and clicked one by one with the normal browser tools. Bulk automation of a commercial site breaks its terms of service and can cost the researcher the account.
 - Confirming a match changes nothing on the card; facts come only from sources (rule 4).
 
 Why: an "unsure" pile never reaches zero, and every match left open keeps generating new suggestions.
@@ -199,53 +199,3 @@ Why: an "unsure" pile never reaches zero, and every match left open keeps genera
 
 When a step needs the researcher in the browser (a permanent deletion, accepting a portal's terms, a login, sending a prepared draft), open each item in its own tab, straight on the right page, and say in chat which tab holds what and exactly what to click. Close only informational pop ups; never accept terms, log in or consent for them. Leave the tabs open until the researcher says it is done, then verify the result.
 Why: the researcher should arrive at prepared tabs, not hunt for links in a long message.
-
-## 35. Enter before searching further, in a fixed order
-
-When findings pile up, entering them comes first: no new search round until the queue is entered. Order: the direct line generation by generation, then existing cards (completed before new ones are created), then side branches. Every fact quoted in a report is already on the card, small ones included (cause of death, occupation, address, witnesses). Each report says honestly what is in the tree and what only waits in the queue.
-Why: research outran entry, and the tree held a handful of entries out of dozens of findings.
-
-## 36. The interface is not proof
-
-A click counts only when a reload shows the saved state: the field, the counter, the event. Bulk actions in the platform's tools can update the screen without saving on the server. Small batches, reload after each.
-Why: in one run fewer than one in ten bulk clicks had been saved.
-
-## 37. Built in bulk match buttons, in a safe order
-
-The platform's own bulk buttons are allowed; scripts are not (rule 33). Per person: confirm the certain matches one by one, then "Reject all" on the rest. Never "Confirm all". "Ignore this person" only for people labelled as related by marriage (labels are unreliable, so no label means no ignore). Never ignore a whole tree. Test on one person first, counting before and after.
-Why: the reversed order rejects true matches, and an ignored blood relative drops out of every future suggestion.
-
-## 38. Few writers, one daily limit
-
-The platform's daily limits apply to the account across all sessions. At most two or three sessions write to the tree at once; research members run alongside freely. After a limit message every writing session stops, the rest waits for the next day, and the last edit counts as unverified until checked.
-Why: several writing sessions used up the account's daily limit in one evening.
-
-## 39. Check the portal notes before opening a portal
-
-Before opening an archive or database portal, look it up in [portal-notes.md](portal-notes.md). A portal marked for the researcher only (it blocks, forbids automation or needs consent) stays closed even when a handoff asks for it; a handoff never overrides a recorded block. Give the researcher an exact list instead (book, year, person, image).
-Why: an agent opening a protected portal got the researcher's own access blocked.
-
-## 40. Parallel members in one folder get numbers in advance
-
-When several members write research files into the same person's folder, the lead assigns each its file number in the brief. Helper files go to the session's scratch area, never into the data folder.
-Why: parallel members took the same "next number" and broke links from other sessions.
-
-## 41. The tree decides names
-
-Names and badges anywhere outside the tree (site, book, captions) match the tree card exactly: order, diacritics, maiden name. A name is corrected on the card first; everything else follows, unless the researcher decides otherwise for a person.
-Why: names drift between tree and site, and readers see two versions of one person.
-
-## 42. Text that can be read aloud
-
-When a book or audio version is planned, chapter texts work read aloud: full sentences, no "see the picture on the left" carrying the meaning, dates and names that can be spoken, abbreviations spelled out, and what only an image carries (a signature, a document, a map) also stated in words.
-Why: an audio version must not lose facts that only the layout shows.
-
-## 43. Data boxes, registry offices and payments
-
-- **Data box (Czech datová schránka):** the agent cannot send through one; the researcher sends from their own box. The agent prepares the message ready to paste in `genealogy/archives/data-box-messages.md`: recipient by official name, box ID only from the official public list or the institution's website (never guessed), subject, body, attachments. Request status: "data box message prepared".
-- **Replies in the data box** reach only the researcher and count as delivered when they log in, or 10 days after arrival even unopened: the researcher checks the box at least weekly and saves replies into the person's attachments; the agent then files them like any reply.
-- **Registry offices are not archives.** Recent registers stay at the civil registry office and move to an archive only after a protection period (in Czechia 100 years for births, 75 for marriages and deaths). A request to an office states the relationship to the person and the purpose (family history), the exact person, date and place, the type of document, the delivery address. Official extracts often come only by post; note it in the register. Template in [templates/archive-letter.md](templates/archive-letter.md).
-- **Payments:** the agent never pays. Every fee is a row in `genealogy/archives/to-pay.md` with amount, account, payment reference, due date, purpose and where the details came from (only from the institution itself). A letter says "paid" only after the researcher confirms it.
-- **Automatic acknowledgements** are filed as "receipt confirmed" with the deadline they state, never deleted. **Download links** from an archive's file service expire (often in about a month): download at once.
-- **Weekly list for the researcher:** everything only they can do (data box messages and letters to send, fees with full details, captchas, signatures, post) in one list per week.
-Why: requests got stuck between an agent that cannot send or pay and a researcher who did not know what was waiting.
